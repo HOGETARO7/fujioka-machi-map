@@ -217,12 +217,45 @@ townPatch.receiveShadow = true;
 world.add(townPatch);
 
 /* 山々（西〜南西） */
+
+function mountainNoise(ang, b, seed) {
+  return Math.sin(ang * 2 + b * 2.2 + seed) * 0.5 + Math.sin(ang * 3 - b * 1.4 + seed * 1.7) * 0.3 + Math.sin(ang * 5 + b * 3.0 + seed * 2.9) * 0.2;
+}
+function ruggedMountain(x, z, r, h, snow, baseY, seed) {
+  const geo = new THREE.ConeGeometry(r, h, 56, 12);
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+  const cForest = new THREE.Color(0x4a7c3a), cRock = new THREE.Color(0x7d7468), cSnow = new THREE.Color(0xffffff), tmp = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i), py = pos.getY(i), pz = pos.getZ(i);
+    const t = (py + h / 2) / h;
+    const ang = Math.atan2(pz, px);
+    const n = mountainNoise(ang, t * 3, seed);
+    const rad = Math.hypot(px, pz);
+    if (rad > 0.01) {
+      const d = 1 + n * 0.30 * (1 - t * 0.55);
+      pos.setX(i, px * d);
+      pos.setZ(i, pz * d);
+    }
+    pos.setY(i, py + mountainNoise(ang + 1.3, t * 5, seed * 2.7) * 0.5 * (1 - t));
+    const rockiness = THREE.MathUtils.clamp((t - 0.35) * 1.8 + n * 0.35, 0, 1);
+    tmp.copy(cForest).lerp(cRock, rockiness);
+    if (snow) {
+      const line = 0.68 + n * 0.06;
+      if (t > line) tmp.lerp(cSnow, THREE.MathUtils.clamp((t - line) * 6, 0, 1));
+    }
+    colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 }));
+  mesh.position.set(x, baseY + h / 2, z);
+  mesh.castShadow = true;
+  world.add(mesh);
+}
+
 function mountain(x, z, r, h, snow) {
-  const g = new THREE.Group();
-  g.add(cone(r, h, MAT.mount, 0, h / 2, 0, 7));
-  if (snow) g.add(cone(r * 0.42, h * 0.4, MAT.snow, 0, h * 0.82, 0, 7));
-  g.position.set(x, TOP + 3.6, z);
-  world.add(g);
+  ruggedMountain(x, z, r, h, snow, TOP + 3.6, 1 + x * 0.37 + z * 0.19);
 }
 mountain(-34, -14, 15, 17, true);   // 御荷鉾山イメージ
 mountain(-38, 6, 12, 12, false);
@@ -1022,8 +1055,8 @@ const rockMat = new THREE.MeshStandardMaterial({ color: 0x8d99a6, roughness: 1, 
   world.add(box(1.7, 0.18, 0.18, MAT.gray, -34, GROUND + 20.6, -14));
 }
 { // 桜山の展望デッキ
-  world.add(box(4.4, 0.35, 3.4, MAT.wood, -26, GROUND + 12.6, 20));
-  [[-28, 18.6], [-24, 18.6], [-28, 21.4], [-24, 21.4]].forEach(([x, z]) => world.add(box(0.18, 1, 0.18, MAT.wood, x, GROUND + 13.3, z)));
+  world.add(box(4.4, 0.35, 3.4, MAT.wood, -26, GROUND + 11.4, 20));
+  [[-28, 18.6], [-24, 18.6], [-28, 21.4], [-24, 21.4]].forEach(([x, z]) => world.add(box(0.18, 1.6, 0.18, MAT.wood, x, GROUND + 12.0, z)));
 }
 [[-11, -13.5, 8], [15, -13, 10], [31, -13.5, 7], [-19, -13, 6]].forEach(([x, z, h]) => {
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 1.6, 10), MAT.gray);
