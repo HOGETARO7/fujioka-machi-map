@@ -178,6 +178,48 @@
     .pon-stats { grid-template-columns: 1fr; }
   }
 
+  /* ---------- mu quiz ---------- */
+  .quiz-start { text-align: center; margin-top: 18px; }
+  .quiz-btn {
+    font: inherit; cursor: pointer; color: var(--text);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px; padding: 12px 22px;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .quiz-btn:hover:not(:disabled) { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); }
+  .quiz-btn:disabled { cursor: default; opacity: .9; }
+  .quiz-start-btn {
+    background: linear-gradient(120deg, rgba(242, 166, 90, 0.9), rgba(232, 140, 160, 0.9));
+    border: none; font-weight: 800; letter-spacing: .06em; color: #241a12;
+    padding: 13px 34px; font-size: 16px;
+  }
+  .quiz-progress { color: var(--muted); font-size: 13px; letter-spacing: .08em; margin-top: 14px; }
+  .quiz-main {
+    font-size: clamp(24px, 6vw, 32px); font-weight: 800; text-align: center; margin-top: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .quiz-q { text-align: center; font-size: 16.5px; font-weight: 700; margin-top: 4px; }
+  .quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .quiz-choice { font-size: 16px; font-weight: 700; padding: 16px 10px; }
+  .quiz-choice.correct { background: rgba(87, 242, 135, 0.20); border-color: #57f287; }
+  .quiz-choice.wrong { background: rgba(231, 65, 43, 0.22); border-color: #e7412b; }
+  .quiz-result { margin-top: 18px; }
+  .quiz-verdict { font-size: 18px; font-weight: 800; }
+  .quiz-verdict.ok { color: #57f287; }
+  .quiz-verdict.ng { color: #ff8a7a; }
+  .quiz-explain { color: var(--muted); font-size: 14px; line-height: 1.8; margin-top: 8px; }
+  .quiz-next { display: block; margin: 14px auto 0; }
+  .quiz-score-label { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .1em; margin-top: 16px; }
+  .quiz-score { text-align: center; font-size: clamp(34px, 9vw, 46px); font-weight: 800; line-height: 1.3; }
+  .quiz-score span { font-size: 17px; color: var(--muted); font-weight: 600; }
+  .quiz-comment { text-align: center; font-weight: 700; font-size: 16.5px; margin: 8px 0 4px; }
+  #muquiz .note a { color: var(--accent); }
+  @media (max-width: 480px) {
+    .quiz-choices { grid-template-columns: 1fr; }
+  }
+
   footer {
     text-align: center;
     color: #8d87a0;
@@ -322,6 +364,17 @@
     <a class="pon-channel" href="https://youtube.com/@pongames1107" target="_blank" rel="noopener">ぽんgames のチャンネルはこちら →</a>
   </section>
 
+  <section class="card" id="muquiz">
+    <h2><span class="ico">⚔️</span>スマブラ相性クイズ</h2>
+    <p>スマメイトの対戦データから作った相性クイズです。マメシバの使用キャラ「スネーク」「ダックハント」「バンジョーとカズーイ」にとって、相性が有利な相手・不利な相手を当てる2択クイズ。全10問、毎回ランダムで出題されます。</p>
+    <div id="quiz-body">
+      <div class="quiz-start">
+        <button class="quiz-btn quiz-start-btn" id="quiz-start">クイズスタート</button>
+      </div>
+    </div>
+    <p class="note">データ出典: SMASHMATE-ANALYSIS（pheasant） <a href="https://pheasantzelda.github.io" target="_blank" rel="noopener">https://pheasantzelda.github.io</a> ／ 集計条件: 15.5-36期・レート1500以上 ／ 非公式のファンコンテンツであり、相性は目安です。</p>
+  </section>
+
   <footer>
     <span class="paw">🐾</span><br>
     最終更新日：2026年11月28日<br>
@@ -354,6 +407,132 @@
     document.getElementById("pon-msg").textContent = days === 0
       ? "🎉 本日、配信がありました！正拳突きはお休みです。"
       : "今日も感謝の正拳突きで、次の配信を待っています。";
+  })();
+</script>
+<script>
+  // ===== スマブラ相性クイズ =====
+  // データ: SMASHMATE-ANALYSIS (pheasant) https://pheasantzelda.github.io
+  // 各キャラのMU表（集計条件: 15.5-36期・レート1500以上）より。
+  // g = そのキャラにとって相性が良い相手（区分: 有利/微有利）, b = 相性が悪い相手（区分: 微不利/不利）
+  // w = そのキャラ視点の勝率, c = 対戦数
+  var QUIZ_DATA = [
+    { m: "スネーク", g: { n: "シュルク", t: "有利", r: "勝率60～100%", w: "65.29%", c: 4247 }, b: { n: "ネス", t: "不利", r: "勝率0～40%", w: "33.50%", c: 7370 } },
+    { m: "スネーク", g: { n: "ピカチュウ", t: "微有利", r: "勝率52.5～60%", w: "59.22%", c: 3887 }, b: { n: "リュカ", t: "不利", r: "勝率0～40%", w: "30.63%", c: 4329 } },
+    { m: "スネーク", g: { n: "ピチュー", t: "有利", r: "勝率60～100%", w: "64.07%", c: 1837 }, b: { n: "ファルコ", t: "微不利", r: "勝率40～47.5%", w: "46.67%", c: 8376 } },
+    { m: "スネーク", g: { n: "クラウド", t: "微有利", r: "勝率52.5～60%", w: "55.16%", c: 7919 }, b: { n: "Mr.ゲーム&ウォッチ", t: "不利", r: "勝率0～40%", w: "35.62%", c: 6765 } },
+    { m: "スネーク", g: { n: "ルキナ", t: "微有利", r: "勝率52.5～60%", w: "53.38%", c: 3833 }, b: { n: "ヨッシー", t: "微不利", r: "勝率40～47.5%", w: "42.86%", c: 8623 } },
+    { m: "スネーク", g: { n: "ソニック", t: "微有利", r: "勝率52.5～60%", w: "55.97%", c: 6393 }, b: { n: "バンジョー＆カズーイ", t: "微不利", r: "勝率40～47.5%", w: "45.20%", c: 3803 } },
+    { m: "スネーク", g: { n: "カービィ", t: "有利", r: "勝率60～100%", w: "61.93%", c: 2637 }, b: { n: "ドンキーコング", t: "微不利", r: "勝率40～47.5%", w: "47.25%", c: 9950 } },
+    { m: "スネーク", g: { n: "リンク", t: "微有利", r: "勝率52.5～60%", w: "54.67%", c: 5619 }, b: { n: "勇者", t: "微不利", r: "勝率40～47.5%", w: "44.81%", c: 7780 } },
+    { m: "スネーク", g: { n: "ダックハント", t: "微有利", r: "勝率52.5～60%", w: "57.08%", c: 2500 }, b: { n: "ミェンミェン", t: "微不利", r: "勝率40～47.5%", w: "44.03%", c: 12377 } },
+    { m: "スネーク", g: { n: "ゼロスーツサムス", t: "微有利", r: "勝率52.5～60%", w: "52.73%", c: 3480 }, b: { n: "ゼルダ", t: "微不利", r: "勝率40～47.5%", w: "46.49%", c: 4893 } },
+    { m: "ダックハント", g: { n: "ヨッシー", t: "有利", r: "勝率60～100%", w: "63.39%", c: 1639 }, b: { n: "勇者", t: "不利", r: "勝率0～40%", w: "35.29%", c: 1445 } },
+    { m: "ダックハント", g: { n: "サムス", t: "有利", r: "勝率60～100%", w: "68.00%", c: 1772 }, b: { n: "クラウド", t: "微不利", r: "勝率40～47.5%", w: "42.68%", c: 1570 } },
+    { m: "ダックハント", g: { n: "マリオ", t: "微有利", r: "勝率52.5～60%", w: "53.58%", c: 1131 }, b: { n: "シュルク", t: "不利", r: "勝率0～40%", w: "39.27%", c: 792 } },
+    { m: "ダックハント", g: { n: "フォックス", t: "微有利", r: "勝率52.5～60%", w: "54.81%", c: 790 }, b: { n: "ウルフ", t: "微不利", r: "勝率40～47.5%", w: "44.47%", c: 1003 } },
+    { m: "ダックハント", g: { n: "ピーチ", t: "有利", r: "勝率60～100%", w: "66.91%", c: 417 }, b: { n: "パルテナ", t: "微不利", r: "勝率40～47.5%", w: "46.81%", c: 1207 } },
+    { m: "ダックハント", g: { n: "ネス", t: "微有利", r: "勝率52.5～60%", w: "54.96%", c: 1310 }, b: { n: "キングクルール", t: "不利", r: "勝率0～40%", w: "38.04%", c: 560 } },
+    { m: "ダックハント", g: { n: "バンジョー＆カズーイ", t: "微有利", r: "勝率52.5～60%", w: "52.52%", c: 733 }, b: { n: "スネーク", t: "微不利", r: "勝率40～47.5%", w: "42.92%", c: 2500 } },
+    { m: "ダックハント", g: { n: "ソニック", t: "有利", r: "勝率60～100%", w: "60.51%", c: 1284 }, b: { n: "ロボット", t: "微不利", r: "勝率40～47.5%", w: "45.07%", c: 2567 } },
+    { m: "ダックハント", g: { n: "ピカチュウ", t: "微有利", r: "勝率52.5～60%", w: "55.36%", c: 755 }, b: { n: "ドクターマリオ", t: "不利", r: "勝率0～40%", w: "34.07%", c: 317 } },
+    { m: "ダックハント", g: { n: "カズヤ", t: "微有利", r: "勝率52.5～60%", w: "54.76%", c: 2416 }, b: { n: "ホムヒカ", t: "微不利", r: "勝率40～47.5%", w: "41.44%", c: 1991 } },
+    { m: "バンジョーとカズーイ", g: { n: "シュルク", t: "有利", r: "勝率60～100%", w: "64.49%", c: 1256 }, b: { n: "カズヤ", t: "微不利", r: "勝率40～47.5%", w: "44.65%", c: 3955 } },
+    { m: "バンジョーとカズーイ", g: { n: "ピカチュウ", t: "微有利", r: "勝率52.5～60%", w: "59.45%", c: 1132 }, b: { n: "ピクミン＆オリマー", t: "不利", r: "勝率0～40%", w: "38.59%", c: 653 } },
+    { m: "バンジョーとカズーイ", g: { n: "ネス", t: "微有利", r: "勝率52.5～60%", w: "58.09%", c: 1921 }, b: { n: "ダックハント", t: "微不利", r: "勝率40～47.5%", w: "47.48%", c: 733 } },
+    { m: "バンジョーとカズーイ", g: { n: "カムイ", t: "有利", r: "勝率60～100%", w: "61.05%", c: 1014 }, b: { n: "ロイ", t: "微不利", r: "勝率40～47.5%", w: "46.30%", c: 1149 } },
+    { m: "バンジョーとカズーイ", g: { n: "スネーク", t: "微有利", r: "勝率52.5～60%", w: "54.80%", c: 3803 }, b: { n: "ホムヒカ", t: "微不利", r: "勝率40～47.5%", w: "46.69%", c: 3112 } },
+    { m: "バンジョーとカズーイ", g: { n: "ルキナ", t: "微有利", r: "勝率52.5～60%", w: "54.42%", c: 1064 }, b: { n: "勇者", t: "微不利", r: "勝率40～47.5%", w: "41.84%", c: 2285 } },
+    { m: "バンジョーとカズーイ", g: { n: "クラウド", t: "微有利", r: "勝率52.5～60%", w: "52.79%", c: 2224 }, b: { n: "テリー", t: "微不利", r: "勝率40～47.5%", w: "45.96%", c: 1871 } },
+    { m: "バンジョーとカズーイ", g: { n: "プリン", t: "有利", r: "勝率60～100%", w: "63.54%", c: 809 }, b: { n: "ファルコ", t: "微不利", r: "勝率40～47.5%", w: "41.28%", c: 2398 } },
+    { m: "バンジョーとカズーイ", g: { n: "ジョーカー", t: "微有利", r: "勝率52.5～60%", w: "53.15%", c: 1744 }, b: { n: "パックマン", t: "微不利", r: "勝率40～47.5%", w: "42.63%", c: 1649 } },
+    { m: "バンジョーとカズーイ", g: { n: "ゼロスーツサムス", t: "微有利", r: "勝率52.5～60%", w: "56.06%", c: 933 }, b: { n: "ゼルダ", t: "微不利", r: "勝率40～47.5%", w: "44.69%", c: 1394 } }
+  ];
+
+  (function () {
+    var TOTAL = 10;
+    var bodyEl = document.getElementById("quiz-body");
+    if (!bodyEl) return;
+    var questions = [], idx = 0, score = 0, current = null, answered = false;
+
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function fmt(n) { return n.toLocaleString("ja-JP"); }
+
+    function start() {
+      questions = shuffle(QUIZ_DATA.slice()).slice(0, TOTAL);
+      idx = 0; score = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      answered = false;
+      var q = questions[idx];
+      var askAdv = Math.random() < 0.5;
+      var correct = askAdv ? q.g : q.b;
+      var choices = shuffle([q.g, q.b]);
+      current = { q: q, correct: correct };
+      var html = '<div class="quiz-progress">Q' + (idx + 1) + ' / ' + TOTAL + '（現在 ' + score + ' 問正解）</div>'
+        + '<div class="quiz-main">' + q.m + '</div>'
+        + '<p class="quiz-q">' + q.m + 'にとって、相性が' + (askAdv ? '有利' : '不利') + 'な相手はどっち？</p>'
+        + '<div class="quiz-choices">';
+      for (var i = 0; i < choices.length; i++) {
+        html += '<button class="quiz-btn quiz-choice" data-name="' + choices[i].n + '">' + choices[i].n + '</button>';
+      }
+      html += '</div><div class="quiz-result" id="quiz-result"></div>';
+      bodyEl.innerHTML = html;
+      var btns = bodyEl.querySelectorAll(".quiz-choice");
+      for (var k = 0; k < btns.length; k++) {
+        btns[k].addEventListener("click", function () { answer(this); });
+      }
+    }
+
+    function answer(btn) {
+      if (answered) return;
+      answered = true;
+      var q = current.q, correct = current.correct;
+      var isCorrect = btn.getAttribute("data-name") === correct.n;
+      if (isCorrect) score++;
+      var btns = bodyEl.querySelectorAll(".quiz-choice");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].disabled = true;
+        if (btns[i].getAttribute("data-name") === correct.n) btns[i].classList.add("correct");
+        else if (btns[i] === btn) btns[i].classList.add("wrong");
+      }
+      var res = document.getElementById("quiz-result");
+      res.innerHTML = '<p class="quiz-verdict ' + (isCorrect ? 'ok' : 'ng') + '">'
+        + (isCorrect ? '⭕ 正解！' : '❌ 不正解… 正解は「' + correct.n + '」') + '</p>'
+        + '<p class="quiz-explain">'
+        + q.m + 'の対' + q.g.n + '戦： 勝率' + q.g.w + '（' + fmt(q.g.c) + '戦）で区分は「' + q.g.t + '」（' + q.g.r + '）<br>'
+        + q.m + 'の対' + q.b.n + '戦： 勝率' + q.b.w + '（' + fmt(q.b.c) + '戦）で区分は「' + q.b.t + '」（' + q.b.r + '）'
+        + '</p>'
+        + '<button class="quiz-btn quiz-next" id="quiz-next">' + (idx + 1 < TOTAL ? '次の問題へ →' : '結果を見る →') + '</button>';
+      document.getElementById("quiz-next").addEventListener("click", function () {
+        idx++;
+        if (idx < TOTAL) showQuestion(); else showScore();
+      });
+    }
+
+    function showScore() {
+      var comment;
+      if (score === 10) comment = '👑 完璧！相性マスターです！';
+      else if (score >= 8) comment = 'すごい！かなり読み切っています。';
+      else if (score >= 6) comment = 'なかなか良い読みです。';
+      else if (score >= 4) comment = '半分くらい。次はもっと勝てるはず。';
+      else comment = '相性はデータで覚えるもの。もう一回挑戦してみよう！';
+      bodyEl.innerHTML = '<div class="quiz-score-label">結果</div>'
+        + '<div class="quiz-score">' + score + ' <span>/ ' + TOTAL + ' 問正解</span></div>'
+        + '<p class="quiz-comment">' + comment + '</p>'
+        + '<div class="quiz-start"><button class="quiz-btn quiz-start-btn" id="quiz-again">もう一度遊ぶ</button></div>';
+      document.getElementById("quiz-again").addEventListener("click", start);
+    }
+
+    var startBtn = document.getElementById("quiz-start");
+    if (startBtn) startBtn.addEventListener("click", start);
   })();
 </script>
 </body>
