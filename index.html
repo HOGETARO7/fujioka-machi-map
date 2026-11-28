@@ -96,6 +96,7 @@
   .card:nth-of-type(2) { animation-delay: .12s; }
   .card:nth-of-type(3) { animation-delay: .24s; }
   .card:nth-of-type(4) { animation-delay: .36s; }
+  .card:nth-of-type(5) { animation-delay: .48s; }
   .card h2 {
     font-size: 19px;
     font-weight: 700;
@@ -147,6 +148,35 @@
   .map-link .m-desc { color: var(--muted); font-size: 14px; margin-top: 4px; }
   .map-link .m-go { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
   .soon { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  /* ---------- pon counter ---------- */
+  .pon-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+  .pon-stat {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .pon-stat .p-label { color: var(--muted); font-size: 13px; letter-spacing: .06em; }
+  .pon-stat .p-num {
+    font-size: clamp(30px, 8vw, 40px);
+    font-weight: 800;
+    line-height: 1.35;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .pon-stat .p-unit { font-size: 15px; color: var(--text); -webkit-text-fill-color: var(--text); }
+  .pon-msg { text-align: center; font-weight: 700; font-size: 16.5px; margin-bottom: 14px; }
+  .pon-last { color: var(--muted); font-size: 14px; margin-top: 16px; line-height: 1.8; }
+  .pon-last a, .pon-channel { color: var(--accent); text-decoration: none; font-weight: 700; }
+  .pon-last a:hover, .pon-channel:hover { text-decoration: underline; }
+  .pon-channel { display: inline-block; margin-top: 10px; font-size: 14.5px; }
+  @media (max-width: 480px) {
+    .pon-stats { grid-template-columns: 1fr; }
+  }
 
   footer {
     text-align: center;
@@ -270,6 +300,27 @@
     <p class="soon">Discordサーバーへの招待リンクは準備中です。</p>
   </section>
 
+  <section class="card" id="pon">
+    <h2><span class="ico">👊</span>ぽんgames 復帰待ち</h2>
+    <p>Discord仲間のスマブラ配信者「ぽんgames」さん。次の配信を、感謝の正拳突き（1日1万発）をしながら待っています。</p>
+    <div class="pon-msg" id="pon-msg" style="margin-top:16px;"></div>
+    <div class="pon-stats">
+      <div class="pon-stat">
+        <div class="p-label">最後の配信から</div>
+        <div class="p-num"><span id="pon-days">-</span><span class="p-unit"> 日</span></div>
+      </div>
+      <div class="pon-stat">
+        <div class="p-label">感謝の正拳突き 累計</div>
+        <div class="p-num"><span id="pon-punches">-</span><span class="p-unit"> 発</span></div>
+      </div>
+    </div>
+    <p class="pon-last">
+      最後の配信：<span id="pon-date">-</span><br>
+      <a id="pon-video-link" href="#" target="_blank" rel="noopener"><span id="pon-video-title">-</span></a>
+    </p>
+    <a class="pon-channel" href="https://youtube.com/@pongames1107" target="_blank" rel="noopener">ぽんgames のチャンネルはこちら →</a>
+  </section>
+
   <footer>
     <span class="paw">🐾</span><br>
     最終更新日：2026年11月28日<br>
@@ -277,5 +328,32 @@
   </footer>
 
 </div>
+<script>
+  // ===== ぽんgames 配信待ちカウンター（毎晩の自動更新ジョブが書き換える定数） =====
+  const PON_LAST_STREAM = "2026-11-27";
+  const PON_VIDEO_ID = "2TzLA3U32EA";
+  const PON_VIDEO_TITLE = "【スマブラSP】遅くなりました。大会前なのでワシを鍛えてください。専用部屋 主固定。";
+
+  (function () {
+    var last = new Date(PON_LAST_STREAM + "T00:00:00Z");
+    var now = new Date();
+    var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    var todayJst = Date.UTC(jst.getFullYear(), jst.getMonth(), jst.getDate());
+    var days = Math.max(0, Math.round((todayJst - last.getTime()) / 86400000));
+    var punches = days * 10000;
+
+    var parts = PON_LAST_STREAM.split("-");
+    document.getElementById("pon-date").textContent =
+      parts[0] + "年" + Number(parts[1]) + "月" + Number(parts[2]) + "日";
+    document.getElementById("pon-video-title").textContent = PON_VIDEO_TITLE;
+    document.getElementById("pon-video-link").href =
+      "https://www.youtube.com/watch?v=" + PON_VIDEO_ID;
+    document.getElementById("pon-days").textContent = days.toLocaleString("ja-JP");
+    document.getElementById("pon-punches").textContent = punches.toLocaleString("ja-JP");
+    document.getElementById("pon-msg").textContent = days === 0
+      ? "🎉 本日、配信がありました！正拳突きはお休みです。"
+      : "今日も感謝の正拳突きで、次の配信を待っています。";
+  })();
+</script>
 </body>
 </html>
