@@ -496,6 +496,20 @@ const planes = [
 planes.forEach(p => scene.add(p.mesh));
 
 
+/* 窓のあるビル素材（マンション用） */
+const facadeTex = (() => {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#e8edf1"; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "#33506e";
+  for (let y = 10; y < 118; y += 24) for (let x = 10; x < 118; x += 24) g.fillRect(x, y, 13, 12);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+})();
+const facadeMat = new THREE.MeshStandardMaterial({ map: facadeTex, roughness: 0.8, emissive: 0xffc98a, emissiveMap: facadeTex, emissiveIntensity: 0 });
+
 /* ================= リッチ化（森・道路・車・神社・学校・ラベル・花びら） ================= */
 /* 山の森：斜面ふうに木を密生 */
 for (let i = 0; i < 64; i++) {
@@ -932,19 +946,6 @@ for (let x = -18; x <= 34; x += 6.5) {
   m.position.set(x, TOP + 3.83, z);
   world.add(m);
 });
-/* 窓のあるビル素材（マンション用） */
-const facadeTex = (() => {
-  const c = document.createElement("canvas");
-  c.width = 128; c.height = 128;
-  const g = c.getContext("2d");
-  g.fillStyle = "#e8edf1"; g.fillRect(0, 0, 128, 128);
-  g.fillStyle = "#33506e";
-  for (let y = 10; y < 118; y += 24) for (let x = 10; x < 118; x += 24) g.fillRect(x, y, 13, 12);
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  return tex;
-})();
-const facadeMat = new THREE.MeshStandardMaterial({ map: facadeTex, roughness: 0.8, emissive: 0xffc98a, emissiveMap: facadeTex, emissiveIntensity: 0 });
 
 
 /* ================= 夜モード（衛星写真の夜マップ風） ================= */
