@@ -201,6 +201,7 @@
 |---|---|
 | 海の水面がベタ塗りで平らに見える（レビュー#13残存） | Canvas生成の波テクスチャ（白地に淡い波筋＋粒状ノイズ、材質色0x3a7ca8で着色）を海専用マテリアル seaMat に適用。ShapeGeometryのUVは形状座標そのもののため repeat 0.14 に抑え、animate で offset をゆっくり流して静止感を消した |
 | 指南書レビュー#13の shiro リポジトリ反映が未実施（前回持ち越し） | 本回で fujioka の GUIDE.md を shiro の guides/machi-map-guide.md へ同期して解消 |
+| 川崎のルートURLが古いまま（本回の描画確認で発覚） | 公開ルート https://hogetaro7.github.io/kawasaki/ の配信元はリポジトリの index.html（diorama.html のコピー）。diorama.html だけ更新するとルートは旧版のままになる。反映時は diorama.html と index.html の両方へ必ず同期すること（目標フォルダ側の index.html は別物のMapLibre版なので上書きしない） |
 | 残存（次回以降） | real.html への市境界線追加（副次）／等々力スタジアムのトラック追加後の見え方確認／スマホ幅での第一画面確認 |
 
 ### レビュー#13（2026-11-28、川崎リアル化・海/滝の見え方と等々力スタジアム正式移設）
