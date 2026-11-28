@@ -786,6 +786,67 @@ for (let i = 0; i < 26; i++) {
   }
 })();
 
+
+/* ================= 線路の作り込み（枕木・ホーム・踏切） ================= */
+/* バラストの肩を広げて枕木を敷く */
+world.add(box(60, 0.14, 4.8, new THREE.MeshStandardMaterial({ color: 0x8a8074, roughness: 1 }), 8, TOP + 3.92, -8.5, false));
+{
+  const sleeperMat = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 1 });
+  for (let x = -19.5; x <= 35.5; x += 1.15) {
+    world.add(box(0.55, 0.1, 2.35, sleeperMat, x, TOP + 4.14, -8.5, false));
+  }
+}
+/* 駅のホーム（藤岡駅・群馬藤岡駅） */
+function platform(x) {
+  const g = new THREE.Group();
+  g.add(box(11, 0.85, 2.4, new THREE.MeshStandardMaterial({ color: 0xcfd4d9, roughness: 0.9 }), 0, 0.42, 0));
+  g.add(box(11, 0.1, 0.35, MAT.white, 0, 0.9, -1.0, false));
+  /* ホームの屋根と柱 */
+  g.add(box(7.5, 0.18, 2.6, MAT.roofB, 0, 2.9, 0));
+  for (const px of [-3.2, 0, 3.2]) g.add(box(0.18, 2.05, 0.18, MAT.gray, px, 1.85, 0.7));
+  /* 駅名標 */
+  g.add(box(1.9, 0.85, 0.1, MAT.white, 0, 2.1, -1.15, false));
+  g.position.set(x, TOP + 4.1, -6.15);
+  world.add(g);
+}
+platform(10);
+platform(24);
+/* 踏切（道路が線路を横切る場所） */
+const crossingLights = [];
+{
+  world.add(box(3.4, 0.12, 3.4, new THREE.MeshStandardMaterial({ color: 0x4c4438, roughness: 1 }), 6, TOP + 4.16, -8.5, false));
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x3a3f45, roughness: 0.8 });
+  [[4.1, -6.2], [7.9, -10.8]].forEach(([x, z]) => {
+    const g = new THREE.Group();
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 3.1, 6), poleMat);
+    pole.position.y = 1.55;
+    g.add(pole);
+    g.add(box(0.95, 0.3, 0.12, poleMat, 0, 3.2, 0));
+    const lampMat = new THREE.MeshStandardMaterial({ color: 0x551512, emissive: 0xff2a1a, emissiveIntensity: 0 });
+    for (const lx of [-0.26, 0.26]) {
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), lampMat.clone());
+      lamp.position.set(lx, 2.85, 0.1);
+      g.add(lamp);
+      crossingLights.push(lamp);
+    }
+    /* 遮断機のバー */
+    const bar = box(0.14, 0.14, 3.4, new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.6 }), 0, 2.6, z > -8.5 ? 1.6 : -1.6);
+    bar.geometry.translate(0, 0, 0);
+    g.add(bar);
+    g.position.set(x, TOP + 4.1, z);
+    world.add(g);
+  });
+  (function animateCrossing() {
+    requestAnimationFrame(animateCrossing);
+    const tt = performance.now() / 1000;
+    const trainFront = train.position.x + 15.5;
+    const near = Math.abs(trainFront - 6) < 16 || Math.abs(train.position.x - 6) < 16;
+    crossingLights.forEach((lamp, i) => {
+      lamp.material.emissiveIntensity = near ? (Math.floor(tt * 2.2) % 2 === i % 2 ? 2.2 : 0.05) : 0;
+    });
+  })();
+}
+
 /* ================= ピン ================= */
 const pins = [];
 const raycaster = new THREE.Raycaster();
