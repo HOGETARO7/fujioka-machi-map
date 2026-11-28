@@ -564,8 +564,8 @@ const cars = [];
 }
 /* 群馬藤岡駅（八高線の2つ目の駅） */
 {
-  world.add(box(7.5, 2.8, 5, MAT.white, 24, GROUND + 1.4, -8.5));
-  world.add(box(8.5, 0.5, 6, MAT.roofR, 24, GROUND + 3.0, -8.5));
+  world.add(box(7.5, 2.8, 5, MAT.white, 24, GROUND + 1.4, -3.6));
+  world.add(box(8.5, 0.5, 6, MAT.roofR, 24, GROUND + 3.0, -3.6));
 }
 /* ランドマークのラベル */
 [["御荷鉾山", -34, 26, -14], ["神水湖", -6, 10.5, 25], ["藤岡駅", 10, 11.5, -4], ["下久保ダム", -6, 12.5, 17]].forEach(([name, x, y, z]) => {
@@ -847,6 +847,63 @@ const crossingLights = [];
   })();
 }
 
+
+/* ================= 駅前の商店街（線路沿いに街を密に） ================= */
+function shop(x, color, signColor) {
+  const g = new THREE.Group();
+  g.add(box(3.6, 2.9, 3.2, MAT.white, 0, 1.45, 0));
+  const awn = box(3.8, 0.14, 1.1, new THREE.MeshStandardMaterial({ color, roughness: 0.8 }), 0, 2.15, -2.0);
+  awn.rotation.x = 0.35;
+  g.add(awn);
+  g.add(box(2.6, 0.62, 0.08, new THREE.MeshStandardMaterial({ color: signColor, roughness: 0.7 }), 0, 2.62, -1.66, false));
+  g.add(box(3.0, 1.1, 0.06, new THREE.MeshStandardMaterial({ color: 0x2b3a46, roughness: 0.3 }), 0, 0.95, -1.64, false));
+  g.position.set(x, GROUND, -4.4);
+  world.add(g);
+}
+const shopCols = [[0xd95f4b, 0xf2b13c], [0x4b7dd9, 0xffffff], [0x2f855a, 0xffe066], [0xdd6b20, 0xffffff], [0x805ad5, 0xf2b13c], [0x2c7a7b, 0xffffff]];
+[-16, -12.2, -8.4, -4.6, 17.5, 29.5, 33.3].forEach((x, i) => shop(x, shopCols[i % 6][0], shopCols[i % 6][1]));
+/* 線路の北側にもマンションとビル（街の挟まれ感） */
+[[ -11, -13.5, 8], [15, -13, 10], [31, -13.5, 7], [-19, -13, 6]].forEach(([x, z, h]) => {
+  world.add(box(4.6, h, 4.2, new THREE.MeshStandardMaterial({ color: 0xe6ebef, roughness: 0.8 }), x, GROUND + h / 2, z));
+  world.add(box(4.9, 0.4, 4.5, MAT.gray, x, GROUND + h + 0.2, z));
+});
+/* 藤岡駅前ロータリーとバス */
+{
+  const rotary = new THREE.Mesh(new THREE.CircleGeometry(4.6, 22), roadMatF);
+  rotary.rotation.x = -Math.PI / 2;
+  rotary.position.set(10, TOP + 4.06, 1.5);
+  world.add(rotary);
+  const islandC = new THREE.Mesh(new THREE.CircleGeometry(1.5, 18), MAT.grass);
+  islandC.rotation.x = -Math.PI / 2;
+  islandC.position.set(10, TOP + 4.1, 1.5);
+  world.add(islandC);
+  world.add(tree(10, 1.5, 0.8));
+  const bus = new THREE.Group();
+  bus.add(box(5.6, 2.2, 2.0, new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.4 }), 0, 1.35, 0));
+  bus.add(box(5.65, 0.7, 2.05, new THREE.MeshStandardMaterial({ color: 0x2b3a46, roughness: 0.2 }), 0, 1.85, 0, false));
+  bus.add(box(5.65, 0.4, 2.05, new THREE.MeshStandardMaterial({ color: 0x2f9e6e, roughness: 0.5 }), 0, 0.75, 0, false));
+  bus.position.set(13.5, GROUND, 3.6);
+  bus.rotation.y = 0.5;
+  world.add(bus);
+}
+/* 商店街のアーケード入口ゲート */
+{
+  const gateMat = new THREE.MeshStandardMaterial({ color: 0x2f9e6e, roughness: 0.6 });
+  world.add(box(0.35, 5.2, 0.35, gateMat, 3.4, GROUND + 2.6, -2.6));
+  world.add(box(0.35, 5.2, 0.35, gateMat, 8.6, GROUND + 2.6, -2.6));
+  world.add(box(6.4, 1.1, 0.4, gateMat, 6, GROUND + 5.0, -2.6));
+  world.add(box(5.2, 0.7, 0.44, MAT.white, 6, GROUND + 5.0, -2.6, false));
+}
+/* 街灯（線路沿い） */
+for (let x = -18; x <= 34; x += 6.5) {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.4, 6), MAT.gray);
+  pole.position.set(x, GROUND + 2.2, -5.6);
+  world.add(pole);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshStandardMaterial({ color: 0xfff2c8, emissive: 0xffe9a8, emissiveIntensity: 0.55 }));
+  lamp.position.set(x, GROUND + 4.45, -5.6);
+  world.add(lamp);
+}
+
 /* ================= ピン ================= */
 const pins = [];
 const raycaster = new THREE.Raycaster();
@@ -922,7 +979,7 @@ function animate() {
   /* 八高線の電車（往復） */
   {
     const span = 24;
-    const phase = (t * 2.2) % (span * 2);
+    const phase = (t * 3.1) % (span * 2);
     train.position.x = phase < span ? -16 + phase : -16 + (span * 2 - phase);
     train.rotation.y = phase < span ? 0 : Math.PI;
   }
