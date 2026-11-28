@@ -334,6 +334,10 @@ function tree(x, z, s = 1, mat = null) {
 function house(x, z, roofMat) {
   const g = new THREE.Group();
   g.add(box(3, 2.1, 2.7, MAT.white, 0, 1.05, 0));
+  const winH = new THREE.MeshStandardMaterial({ color: 0x476274, roughness: 0.25, metalness: 0.2 });
+  g.add(box(0.62, 0.58, 0.06, winH, -0.72, 1.3, 1.38, false));
+  g.add(box(0.62, 0.58, 0.06, winH, 0.78, 1.3, 1.38, false));
+  g.add(box(0.55, 1.0, 0.06, new THREE.MeshStandardMaterial({ color: 0x4a3a2c, roughness: 0.8 }), 0, 0.52, 1.38, false));
   const roof = cone(2.5, 1.5, roofMat, 0, 2.85, 0, 4);
   roof.rotation.y = Math.PI / 4;
   g.add(roof);
@@ -341,11 +345,11 @@ function house(x, z, roofMat) {
   g.rotation.y = (Math.random() - 0.5) * 0.6;
   return g;
 }
-[[4, 8], [8, 12], [14, 10], [18, 14], [24, 2], [6, -10], [22, -8], [28, 8], [12, 16], [26, 14]].forEach(([x, z], i) =>
+[[4, 8], [8, 12], [14, 10], [18, 14], [24, -3.5], [30, -12], [22, -8], [28, 8], [12, 16], [26, 14]].forEach(([x, z], i) =>
   world.add(house(x, z, [MAT.roofR, MAT.roofB, MAT.roofD][i % 3])));
 for (let i = 0; i < 6; i++) {
   const h = 4.5 + (i % 3) * 1.6;
-  world.add(box(4, h, 4, MAT.white, 10 + (i % 3) * 5.4, GROUND + h / 2, -1 + Math.floor(i / 3) * 6));
+  world.add(box(4, h, 4, MAT.white, 17.5 + (i % 3) * 5.4, GROUND + h / 2, Math.floor(i / 3) === 0 ? 0.2 : 5));
 }
 /* 藤岡駅と八高線 */
 world.add(box(9, 3.2, 5.5, MAT.white, 10, GROUND + 1.6, -4));
@@ -1097,8 +1101,8 @@ const shopCols = [[0xd95f4b, 0xf2b13c], [0x4b7dd9, 0xffffff], [0x2f855a, 0xffe06
   bus.add(box(5.6, 2.2, 2.0, new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.4 }), 0, 1.35, 0));
   bus.add(box(5.65, 0.7, 2.05, new THREE.MeshStandardMaterial({ color: 0x2b3a46, roughness: 0.2 }), 0, 1.85, 0, false));
   bus.add(box(5.65, 0.4, 2.05, new THREE.MeshStandardMaterial({ color: 0x2f9e6e, roughness: 0.5 }), 0, 0.75, 0, false));
-  bus.position.set(13.5, GROUND, 3.6);
-  bus.rotation.y = 0.5;
+  bus.position.set(12.8, GROUND, 3.4);
+  bus.rotation.y = 0.9;
   world.add(bus);
 }
 /* 商店街のアーケード入口ゲート */
@@ -1334,6 +1338,22 @@ function paletteHouse(x, z, base, spec, s) {
 [[16, 10.5], [22.5, 10.5], [29, 10.5], [35.5, 10.5], [42, 10.5]].forEach(([x, z], i) => {
   world.add(paletteHouse(x, z, GROUND, HOUSE_PALETTE[i % HOUSE_PALETTE.length], [1, 0.92, 1.08, 0.97, 1.03][i % 5]));
 });
+
+
+/* ================= 町ビル・駅舎への窓付け（レビュー#3） ================= */
+{
+  const winMat3 = new THREE.MeshStandardMaterial({ color: 0x476274, roughness: 0.3, metalness: 0.15 });
+  const bpos = [[17.5, 0.2, 4.5], [22.9, 0.2, 6.1], [28.3, 0.2, 7.7], [17.5, 5, 4.5], [22.9, 5, 6.1], [28.3, 5, 7.7]];
+  for (const [bx, bz, bh] of bpos) {
+    for (let y = 1.6; y < bh - 0.6; y += 1.8) {
+      world.add(box(3.2, 0.68, 0.08, winMat3, bx, GROUND + y, bz + 2.05, false));
+    }
+    world.add(box(0.9, 1.6, 0.09, winMat3, bx, GROUND + 0.8, bz + 2.05, false));
+  }
+  // 藤岡駅舎：窓帯と入口
+  world.add(box(7.6, 0.85, 0.08, winMat3, 10, GROUND + 2.05, -1.2, false));
+  world.add(box(1.7, 2.0, 0.1, winMat3, 10, GROUND + 1.0, -1.2, false));
+}
 
 /* ================= ピン ================= */
 const pins = [];
