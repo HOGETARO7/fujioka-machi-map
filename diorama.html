@@ -348,9 +348,12 @@ function house(x, z, roofMat) {
 }
 [[3, 15], [8, 12], [18, 16], [8, 18], [24, -3.5], [30, -12], [36, -12], [36, 5], [12, 16], [33, 16]].forEach(([x, z], i) =>
   world.add(house(x, z, [MAT.roofR, MAT.roofB, MAT.roofD][i % 3])));
+const plinthMat = new THREE.MeshStandardMaterial({ color: 0x8a8d90, roughness: 0.9 });
 for (let i = 0; i < 6; i++) {
   const h = 4.5 + (i % 3) * 1.6;
-  world.add(box(4, h, 4, MAT.white, 17.5 + (i % 3) * 5.4, GROUND + h / 2, Math.floor(i / 3) === 0 ? 0.2 : 5));
+  const bx = 17.5 + (i % 3) * 5.4, bz = Math.floor(i / 3) === 0 ? 0.2 : 5;
+  world.add(box(4, h, 4, MAT.white, bx, GROUND + h / 2, bz));
+  world.add(box(4.4, 0.5, 4.4, plinthMat, bx, GROUND + 0.25, bz, false)); // 基礎（土台）で接地感を出す
 }
 /* 藤岡駅と八高線 */
 world.add(box(9, 3.2, 5.5, MAT.white, 10, GROUND + 1.6, -4));
@@ -852,12 +855,13 @@ const islets = [];
   const poleMat = new THREE.MeshStandardMaterial({ color: 0x6b5a48, roughness: 1 });
   const tops = [];
   for (let x = -1; x <= 27; x += 7) {
+    const px = x === 27 ? 25.6 : x; // x=27は町ビル(28.3,0.2)のフットプリント内になるためビル間の隙間へずらす
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 5.6, 6), poleMat);
-    pole.position.set(x, GROUND + 2.8, 0.6);
+    pole.position.set(px, GROUND + 2.8, 0.6);
     pole.castShadow = true;
     world.add(pole);
-    world.add(box(1.7, 0.14, 0.14, poleMat, x, GROUND + 5.1, 0.6));
-    tops.push(new THREE.Vector3(x, GROUND + 5.1, 0.6));
+    world.add(box(1.7, 0.14, 0.14, poleMat, px, GROUND + 5.1, 0.6));
+    tops.push(new THREE.Vector3(px, GROUND + 5.1, 0.6));
   }
   const wireMat = new THREE.LineBasicMaterial({ color: 0x2b2b30 });
   for (let i = 0; i < tops.length - 1; i++) {
