@@ -81,23 +81,23 @@ const AREAS = [
   ]},
   { id: "city", name: "群馬藤岡・市街地エリア", x: 20, z: 6, color: 0x805ad5, spots: [
     { name: "群馬藤岡駅 改札前", kind: "mark", note: "JR八高線。市街地の東側の玄関", query: "群馬藤岡駅 群馬県藤岡市" },
-    { name: "藤岡市役所", kind: "facility", note: "庁舎前のスペースが目印になる", query: "藤岡市役所 群馬県藤岡市中栗須" }
+    { name: "藤岡市役所", kind: "facility", note: "庁舎前のスペースが目印になる", query: "藤岡市役所 群馬県藤岡市中栗須", hp: "https://www.city.fujioka.gunma.jp/" }
   ]},
   { id: "raran", name: "道の駅ららん藤岡エリア", x: 0, z: -16, color: 0x2b6cb0, spots: [
-    { name: "道の駅ららん藤岡", kind: "facility", note: "上信越道・藤岡ICすぐ。直売所とフードコートで待てる", query: "道の駅ららん藤岡 群馬県藤岡市中" },
+    { name: "道の駅ららん藤岡", kind: "facility", note: "上信越道・藤岡ICすぐ。直売所とフードコートで待てる", query: "道の駅ららん藤岡 群馬県藤岡市中", hp: "https://www.laranfujioka.com/" },
     { name: "ららん藤岡 観覧車前", kind: "facility", note: "道の駅のシンボル。集合場所に分かりやすい", query: "ららん藤岡 観覧車 群馬県藤岡市" }
   ]},
   { id: "fuji", name: "ふじの咲く丘エリア", x: -12, z: -8, color: 0xb06fc0, spots: [
-    { name: "ふじの咲く丘", kind: "facility", note: "藤の名所。見頃は4月下旬〜5月上旬", query: "ふじの咲く丘 群馬県藤岡市藤岡" },
-    { name: "高山社跡", kind: "facility", note: "世界遺産「富岡製糸場と絹産業遺産群」の構成資産", query: "高山社跡 群馬県藤岡市高山" }
+    { name: "ふじの咲く丘", kind: "facility", note: "藤の名所。見頃は4月下旬〜5月上旬", query: "ふじの咲く丘 群馬県藤岡市藤岡", hp: "https://www.city.fujioka.gunma.jp/soshiki/keizaibu/shokokanko/2/3/1562.html" },
+    { name: "高山社跡", kind: "facility", note: "世界遺産「富岡製糸場と絹産業遺産群」の構成資産", query: "高山社跡 群馬県藤岡市高山", hp: "https://www.city.fujioka.gunma.jp/soshiki/kyoikuiinkai/bunkazaihogo/2/2/2-06/1081.html" }
   ]},
   { id: "sakurayama", name: "桜山公園エリア", x: -22, z: 12, color: 0xdd6b20, spots: [
-    { name: "桜山公園", kind: "facility", note: "冬桜の名所。11〜12月と春に二度咲く", query: "桜山公園 群馬県藤岡市三波川" },
+    { name: "桜山公園", kind: "facility", note: "冬桜の名所。11〜12月と春に二度咲く", query: "桜山公園 群馬県藤岡市三波川", hp: "https://www.city.fujioka.gunma.jp/soshiki/onisisogoshisho/nigiwaikanko/1/sakurayamakouentop.html" },
     { name: "桜山公園 駐車場", kind: "mark", note: "車で来る場合の集合点", query: "桜山公園 駐車場 群馬県藤岡市" }
   ]},
   { id: "onishi", name: "鬼石・三波石峡エリア", x: -8, z: 22, color: 0x2c7a7b, spots: [
-    { name: "三波石峡", kind: "facility", note: "下久保ダム下流の渓谷。巨岩と清流", query: "三波石峡 群馬県藤岡市譲原" },
-    { name: "下久保ダム・神水湖", kind: "facility", note: "ダム湖の展望ポイント", query: "下久保ダム 神水湖 群馬県藤岡市" }
+    { name: "三波石峡", kind: "facility", note: "下久保ダム下流の渓谷。巨岩と清流", query: "三波石峡 群馬県藤岡市譲原", hp: "https://www.city.fujioka.gunma.jp/soshiki/onisisogoshisho/nigiwaikanko/1/sannbasekikyou.html" },
+    { name: "下久保ダム・神水湖", kind: "facility", note: "ダム湖の展望ポイント", query: "下久保ダム 神水湖 群馬県藤岡市", hp: "https://www.city.fujioka.gunma.jp/soshiki/onisisogoshisho/nigiwaikanko/1/kannnako.html" }
   ]}
 ];
 const KIND_LABEL = { mark: "目印", cafe: "カフェ", facility: "施設" };
@@ -954,6 +954,7 @@ function openCard(area) {
   document.getElementById("cardBody").innerHTML = area.spots.map(s =>
     '<div class="spot"><div class="name"><span class="kind ' + s.kind + '">' + KIND_LABEL[s.kind] + "</span>" + s.name + "</div>" +
     '<div class="note">' + s.note + "</div>" +
+    (s.hp ? '<a target="_blank" rel="noopener" href="' + s.hp + '">公式サイト</a>　' : "") +
     '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.query) + '">Googleマップで開く</a></div>'
   ).join("");
   card.classList.add("open");
