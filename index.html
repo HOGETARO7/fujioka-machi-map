@@ -105,10 +105,12 @@ const KIND_LABEL = { mark: "目印", cafe: "カフェ", facility: "施設" };
 /* ================= シーン基礎 ================= */
 const container = document.getElementById("scene");
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -129,7 +131,7 @@ sun.position.set(55, 85, 35);
 sun.castShadow = true;
 sun.shadow.camera.left = -80; sun.shadow.camera.right = 80;
 sun.shadow.camera.top = 80; sun.shadow.camera.bottom = -80;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(1024, 1024);
 scene.add(sun);
 
 const MAT = {
@@ -142,7 +144,7 @@ const MAT = {
   rock2:  new THREE.MeshStandardMaterial({ color: 0x7d6650, roughness: 1, flatShading: true }),
   mount:  new THREE.MeshStandardMaterial({ color: 0x5d9e57, roughness: 1, flatShading: true }),
   snow:   new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }),
-  water:  new THREE.MeshStandardMaterial({ color: 0x3f9be0, roughness: 0.3 }),
+  water:  new THREE.MeshStandardMaterial({ color: 0x3f9be0, roughness: 0.14, metalness: 0.18 }),
   trunk:  new THREE.MeshStandardMaterial({ color: 0x8a6a48, roughness: 1 }),
   leaf:   new THREE.MeshStandardMaterial({ color: 0x3f9e4d, roughness: 1 }),
   pink:   new THREE.MeshStandardMaterial({ color: 0xf2a9c4, roughness: 1 }),
@@ -499,7 +501,9 @@ for (let i = 0; i < 64; i++) {
   const z = -24 + ((i * 41) % 54);
   if (x > -18 && z > -14 && z < 14) continue;          // 街と丘は空ける
   if (z > 14 && x > -18 && x < 4) continue;            // 湖を空ける
-  world.add(tree(x, z, 0.7 + (i % 4) * 0.16, i % 5 === 0 ? MAT.pink : null));
+  const ft = tree(x, z, 0.7 + (i % 4) * 0.16, i % 5 === 0 ? MAT.pink : null);
+  ft.traverse(o => { o.castShadow = false; });
+  world.add(ft);
 }
 /* 水田（光る水面） */
 [[30, -20], [41, -11]].forEach(([x, z]) => {
@@ -864,7 +868,7 @@ const shopCols = [[0xd95f4b, 0xf2b13c], [0x4b7dd9, 0xffffff], [0x2f855a, 0xffe06
 [-16, -12.2, -8.4, -4.6, 17.5, 29.5, 33.3].forEach((x, i) => shop(x, shopCols[i % 6][0], shopCols[i % 6][1]));
 /* 線路の北側にもマンションとビル（街の挟まれ感） */
 [[ -11, -13.5, 8], [15, -13, 10], [31, -13.5, 7], [-19, -13, 6]].forEach(([x, z, h]) => {
-  world.add(box(4.6, h, 4.2, new THREE.MeshStandardMaterial({ color: 0xe6ebef, roughness: 0.8 }), x, GROUND + h / 2, z));
+  world.add(box(4.6, h, 4.2, facadeMat, x, GROUND + h / 2, z));
   world.add(box(4.9, 0.4, 4.5, MAT.gray, x, GROUND + h + 0.2, z));
 });
 /* 藤岡駅前ロータリーとバス */
@@ -903,6 +907,42 @@ for (let x = -18; x <= 34; x += 6.5) {
   lamp.position.set(x, GROUND + 4.45, -5.6);
   world.add(lamp);
 }
+
+
+/* ================= 空気感（空・霧・芝の色むら・窓テクスチャ） ================= */
+{
+  const c = document.createElement("canvas");
+  c.width = 4; c.height = 512;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, "#5ea9dd");
+  grad.addColorStop(0.55, "#9fd3ee");
+  grad.addColorStop(1, "#eef9ff");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, 512);
+  scene.background = new THREE.CanvasTexture(c);
+  scene.fog = new THREE.Fog(0xd6ecf7, 190, 430);
+}
+/* 芝の色むら */
+[[-30, -2, 16, 0x69b96a], [30, 22, 13, 0x7cc47c], [-38, 22, 11, 0x74bd74], [44, 8, 10, 0x6ab56e], [8, 30, 12, 0x7cc47c]].forEach(([x, z, r, col]) => {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 20), new THREE.MeshStandardMaterial({ color: col, roughness: 1, transparent: true, opacity: 0.4 }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, TOP + 3.83, z);
+  world.add(m);
+});
+/* 窓のあるビル素材（マンション用） */
+const facadeTex = (() => {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#e8edf1"; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = "#33506e";
+  for (let y = 10; y < 118; y += 24) for (let x = 10; x < 118; x += 24) g.fillRect(x, y, 13, 12);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+})();
+const facadeMat = new THREE.MeshStandardMaterial({ map: facadeTex, roughness: 0.8 });
 
 /* ================= ピン ================= */
 const pins = [];
