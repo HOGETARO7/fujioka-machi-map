@@ -1241,9 +1241,9 @@ const rockMat = new THREE.MeshStandardMaterial({ color: 0x8d99a6, roughness: 1, 
   world.add(box(6, 0.6, 5.6, MAT.gray, -21, GROUND + 9.3, 9));
   world.add(box(5, 7, 4.6, facadeMat, 35, GROUND + 3.5, 11));
   world.add(box(5.6, 0.6, 5.2, MAT.gray, 35, GROUND + 7.3, 11));
-  world.add(box(6.4, 3, 4.4, MAT.white, 2, GROUND + 1.5, 10));
-  world.add(box(6.5, 0.7, 4.5, new THREE.MeshStandardMaterial({ color: 0x2f9e5f, roughness: 0.6 }), 2, GROUND + 2.4, 10));
-  world.add(box(3.4, 1, 0.15, MAT.white, 2, GROUND + 3.4, 12.25));
+  world.add(box(6.4, 3, 4.4, MAT.white, -8, GROUND + 1.5, 10.5)); // 車ルート(x>=0)を避けて西へ移設
+  world.add(box(6.5, 0.7, 4.5, new THREE.MeshStandardMaterial({ color: 0x2f9e5f, roughness: 0.6 }), -8, GROUND + 2.4, 10.5));
+  world.add(box(3.4, 1, 0.15, MAT.white, -8, GROUND + 3.4, 12.75));
 }
 
 
@@ -1337,10 +1337,13 @@ function paletteHouse(x, z, base, spec, s) {
   g.add(box(0.55, 1.05, 0.06, new THREE.MeshStandardMaterial({ color: 0x4a3a2c, roughness: 0.8 }), 0.7 * s, 0.55 * s, d / 2 + 0.03, false));
   g.add(box(0.75, 0.62, 0.06, glassH, -0.8 * s, 1.55 * s, d / 2 + 0.03, false));
   g.add(box(0.75, 0.62, 0.06, glassH, 0.75 * s, 1.55 * s, d / 2 + 0.03, false));
+  const acM = new THREE.MeshStandardMaterial({ color: 0xb9bcbe, roughness: 0.6, metalness: 0.3 });
+  g.add(box(0.9 * s, 0.6 * s, 0.42 * s, acM, -w / 2 - 0.24 * s, 0.3 * s, 0.4 * s, false)); // 室外機（西側面）
   g.position.set(x, base, z);
   return g;
 }
-[[15, 11.8], [21.5, 11.8], [28, 11.8], [34.5, 11.8], [41, 11.8]].forEach(([x, z], i) => {
+// 34.5はビル(35,11)と重なるため除去。列は車線との離隔確保のため北へ寄せた
+[[15, 12.5], [21.5, 12.5], [28, 12.5], [41, 12.5]].forEach(([x, z], i) => {
   world.add(paletteHouse(x, z, GROUND, HOUSE_PALETTE[i % HOUSE_PALETTE.length], [1, 0.92, 1.08, 0.97, 1.03][i % 5]));
 });
 
