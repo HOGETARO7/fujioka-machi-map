@@ -439,6 +439,157 @@ const planes = [
 ];
 planes.forEach(p => scene.add(p.mesh));
 
+
+/* ================= リッチ化（森・道路・車・神社・学校・ラベル・花びら） ================= */
+/* 山の森：斜面ふうに木を密生 */
+for (let i = 0; i < 64; i++) {
+  const x = -46 + ((i * 29) % 34);
+  const z = -24 + ((i * 41) % 54);
+  if (x > -18 && z > -14 && z < 14) continue;          // 街と丘は空ける
+  if (z > 14 && x > -18 && x < 4) continue;            // 湖を空ける
+  world.add(tree(x, z, 0.7 + (i % 4) * 0.16, i % 5 === 0 ? MAT.pink : null));
+}
+/* 水田（光る水面） */
+[[30, -20], [41, -11]].forEach(([x, z]) => {
+  const m = box(9, 0.3, 7, MAT.water, x, TOP + 3.9, z, false);
+  world.add(m);
+});
+/* 道路（市街地の格子と幹線） */
+const roadMatF = new THREE.MeshStandardMaterial({ color: 0x707880, roughness: 1 });
+function roadF(x, z, w, d) { const m = box(w, 0.16, d, roadMatF, x, TOP + 4.02, z, false); m.receiveShadow = true; world.add(m); }
+roadF(14, 3, 34, 2.8);
+roadF(14, 12, 30, 2.4);
+roadF(6, 2, 2.4, 22);
+roadF(22, 2, 2.4, 22);
+/* 上信越道（高架）＋柱 */
+{
+  const hw = box(84, 0.7, 5.5, roadMatF, 2, TOP + 8.6, -25);
+  world.add(hw);
+  for (let x = -36; x <= 40; x += 9.5) world.add(box(1.2, 4.6, 1.2, MAT.gray, x, TOP + 6.2, -25));
+  const line = box(84, 0.1, 0.35, MAT.white, 2, TOP + 9.0, -25, false);
+  world.add(line);
+}
+/* 車（作って走らせる） */
+function makeCar(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.4 });
+  g.add(box(2.2, 0.62, 1.1, mat, 0, 0.55, 0));
+  g.add(box(1.2, 0.5, 1.0, new THREE.MeshStandardMaterial({ color: 0xdfeef8, roughness: 0.2 }), -0.1, 1.05, 0));
+  g.position.y = 0;
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+const cars = [];
+[[0xd95f4b, "hw", 0.0], [0x4b7dd9, "hw", 0.37], [0xf2f2f2, "hw", 0.68], [0x63b85e, "town", 0.2], [0xf2b13c, "town", 0.55]].forEach(([color, route, off]) => {
+  const c = makeCar(color);
+  c.userData = { route, off };
+  world.add(c);
+  cars.push(c);
+});
+/* 鳥居と神社 */
+{
+  const red = new THREE.MeshStandardMaterial({ color: 0xc23a2a, roughness: 0.8 });
+  const g = new THREE.Group();
+  g.add(box(0.45, 4.4, 0.45, red, -1.9, 2.2, 0));
+  g.add(box(0.45, 4.4, 0.45, red, 1.9, 2.2, 0));
+  g.add(box(5.6, 0.5, 0.7, red, 0, 4.5, 0));
+  g.add(box(4.4, 0.4, 0.6, red, 0, 3.6, 0));
+  g.position.set(-2, GROUND, 15);
+  world.add(g);
+  const shrine = new THREE.Group();
+  shrine.add(box(4.6, 2.6, 3.6, MAT.white, 0, 1.3, 0));
+  const sroof = cone(3.6, 1.8, MAT.roofD, 0, 3.5, 0, 4);
+  sroof.rotation.y = Math.PI / 4;
+  shrine.add(sroof);
+  shrine.position.set(-2, GROUND, 19.5);
+  world.add(shrine);
+}
+/* 学校（校舎とグラウンド） */
+{
+  world.add(box(11, 3.4, 4.6, MAT.white, 25, GROUND + 1.7, 17));
+  const ground = box(13, 0.15, 8, new THREE.MeshStandardMaterial({ color: 0xd9b98a, roughness: 1 }), 25, TOP + 3.95, 23.5, false);
+  world.add(ground);
+}
+/* 群馬藤岡駅（八高線の2つ目の駅） */
+{
+  world.add(box(7.5, 2.8, 5, MAT.white, 24, GROUND + 1.4, -8.5));
+  world.add(box(8.5, 0.5, 6, MAT.roofR, 24, GROUND + 3.0, -8.5));
+}
+/* ランドマークのラベル */
+[["御荷鉾山", -34, 26, -14], ["神水湖", -6, 10.5, 25], ["藤岡駅", 10, 11.5, -4], ["下久保ダム", -6, 12.5, 17]].forEach(([name, x, y, z]) => {
+  const s = makeLabelSprite(name, "#2c7a7b");
+  s.scale.set(11, 3.6, 1);
+  s.position.set(x, TOP + y, z);
+  world.add(s);
+});
+/* 花びら（藤と冬桜のまわりを舞う） */
+const petalTex = (() => {
+  const c = document.createElement("canvas");
+  c.width = 32; c.height = 32;
+  const g = c.getContext("2d");
+  g.fillStyle = "rgba(255,255,255,0)";
+  g.fillRect(0, 0, 32, 32);
+  g.fillStyle = "#e9b7dd";
+  g.beginPath(); g.ellipse(16, 16, 9, 5.5, 0.6, 0, Math.PI * 2); g.fill();
+  return new THREE.CanvasTexture(c);
+})();
+const petals = [];
+for (let i = 0; i < 42; i++) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: petalTex, transparent: true, opacity: 0.9, depthWrite: false }));
+  const nearFuji = i % 2 === 0;
+  sp.position.set((nearFuji ? -12 : -22) + (Math.random() - 0.5) * 14, GROUND + 1 + Math.random() * 7, (nearFuji ? -8 : 14) + (Math.random() - 0.5) * 12);
+  sp.scale.set(0.85, 0.85, 1);
+  sp.userData = { vy: 0.25 + Math.random() * 0.4, vx: 0.3 + Math.random() * 0.5, ph: Math.random() * 6.28, x0: sp.position.x, z0: sp.position.z };
+  world.add(sp);
+  petals.push(sp);
+}
+/* 小さな浮遊島（お供） */
+const islets = [];
+[[-58, 2, 18, 0], [56, -4, 30, 2.1], [40, 6, -34, 4.2]].forEach(([x, y, z, ph]) => {
+  const g = new THREE.Group();
+  const topGeo = new THREE.ExtrudeGeometry(islandShape(11, 9), { depth: 1.6, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.8, bevelSegments: 1 });
+  topGeo.rotateX(-Math.PI / 2);
+  const top = new THREE.Mesh(topGeo, MAT.grass);
+  top.position.y = 1.6;
+  g.add(top);
+  const under = new THREE.Mesh(new THREE.ConeGeometry(4.6, 6.5, 6), MAT.rock);
+  under.rotation.x = Math.PI;
+  under.position.y = -2.4;
+  g.add(under);
+  const tr = tree(0, 0, 0.9);
+  tr.position.y = 1.7;
+  g.add(tr);
+  g.position.set(x, y, z);
+  g.userData.ph = ph;
+  scene.add(g);
+  islets.push(g);
+});
+/* 車・花びら・小島のアニメーション */
+(function animateRich() {
+  requestAnimationFrame(animateRich);
+  const tt = performance.now() / 1000;
+  for (const c of cars) {
+    if (c.userData.route === "hw") {
+      const span = 82, ph = ((tt * 4.2 + c.userData.off * span * 2) % (span * 2));
+      c.position.set(ph < span ? -40 + ph : -40 + (span * 2 - ph), TOP + 9.0, -25 + (c.userData.off > 0.5 ? 1.3 : -1.3));
+      c.rotation.y = ph < span ? 0 : Math.PI;
+    } else {
+      const span = 30, ph = ((tt * 2.4 + c.userData.off * span * 2) % (span * 2));
+      c.position.set(ph < span ? 0 + ph : (span * 2 - ph), TOP + 4.15, 3 + (c.userData.off > 0.4 ? 0.8 : -0.8));
+      c.rotation.y = ph < span ? 0 : Math.PI;
+    }
+  }
+  for (const sp of petals) {
+    const u = sp.userData;
+    sp.position.y -= u.vy * 0.016;
+    sp.position.x = u.x0 + Math.sin(tt * 0.9 + u.ph) * 1.6;
+    if (sp.position.y < GROUND + 0.3) sp.position.y = GROUND + 7.5;
+  }
+  for (const g of islets) {
+    g.position.y = Math.sin(tt * 0.5 + g.userData.ph) * 1.1 + (g.userData.ph === 0 ? 2 : g.userData.ph === 2.1 ? -4 : 6);
+  }
+})();
+
 /* ================= ピン ================= */
 const pins = [];
 const raycaster = new THREE.Raycaster();
