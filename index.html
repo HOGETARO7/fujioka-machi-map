@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ディープ川崎ガイド｜知る人ぞ知る川崎の歩き方</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <meta name="description" content="ガイドブックの「次」に読みたい、ディープな川崎の非公式ファンガイド。池上町の焼肉、溝の口西口商店街の飲み屋横丁、町中華、大師門前の久寿餅と夏の風鈴市、とんとこ飴とせき止め飴の音風景、上丸子の中原街道と歴史散策、市初の地下駅となった大師橋駅、丸子の渡し、登戸の渡しと二子の渡し、消えた川崎市電、宿河原堰、東扇島の人工海浜「かわさきの浜」、向ヶ丘遊園の記憶と生田緑地ばら苑、東海道川崎宿、川崎河港水門と幻の大運河計画、多摩川梨、久地円筒分水、多摩川スピードウェイ跡、多摩川スカイブリッジと殿町キングスカイフロント、砂利輸送から始まった南武線、川崎競馬場と煙突男の記憶、チネチッタ通りの映画街の歴史、夜光と塩浜の地名の由来、老舗銭湯、工場夜景、そして夢見ヶ崎の伝説や八丁畷の無縁塚といった都市伝説、約8100年前の子母口貝塚、弥生集落の東高根遺跡、全国初の子どもの権利条例から生まれた子ども夢パークまで、知る人ぞ知る川崎を地元目線で紹介。">
 <style>
   :root {
@@ -78,6 +79,57 @@
   .map2d-cta .m-title { font-size: clamp(21px, 5vw, 26px); font-weight: 900; margin-top: 4px; color: #40260d; }
   .map2d-cta .m-desc { color: #6b4423; font-size: 14.5px; margin-top: 4px; font-weight: 600; }
   .map2d-cta .m-go { color: #b23c17; font-size: 14px; font-weight: 900; letter-spacing: .08em; }
+
+  /* ---------- embedded 2D map (index埋め込み) ---------- */
+  .map2d-embed {
+    margin: 16px auto 0; text-align: left; color: #243044;
+    background: #fff7ea; border: 3px solid #fff3d6; border-radius: var(--radius);
+    box-shadow: 0 10px 24px rgba(255, 130, 50, 0.30); overflow: hidden;
+  }
+  .map2d-embed .me-head {
+    display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap;
+    padding: 14px 18px 12px;
+    background: linear-gradient(120deg, #ffd166, #ff9f45 55%, #ff6b4a);
+  }
+  .map2d-embed .me-title { font-size: clamp(19px, 4.6vw, 24px); font-weight: 900; color: #40260d; }
+  .map2d-embed .me-note { font-size: 13px; font-weight: 600; color: #6b4423; }
+  .map2d-embed .me-open {
+    margin-left: auto; font-size: 13.5px; font-weight: 900; color: #b23c17;
+    text-decoration: none; white-space: nowrap;
+  }
+  .map2d-embed .me-legend {
+    display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px;
+    background: #fff; border-bottom: 2px solid #ffe3c2; scrollbar-width: none;
+  }
+  .map2d-embed .me-legend::-webkit-scrollbar { display: none; }
+  .map2d-embed .chip {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 800; color: #243044;
+    background: #fff7ea; border: 2px solid #f1e2c8; border-radius: 999px; padding: 3px 11px 3px 8px;
+  }
+  .map2d-embed .chip .dot { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18); }
+  #embed-map { width: 100%; height: 70vh; min-height: 420px; background: #eaf4fb; }
+  .map2d-embed .me-foot { font-size: 11.5px; color: #8a7a5f; padding: 7px 14px; background: #fff; line-height: 1.6; }
+  .pin {
+    width: 30px; height: 30px; border-radius: 50% 50% 50% 4px;
+    transform: rotate(-45deg);
+    border: 3px solid #fff;
+    box-shadow: 0 3px 8px rgba(30, 40, 60, .35);
+  }
+  .leaflet-popup-content-wrapper { border-radius: 16px; }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.6; color: #243044; }
+  .pop-ward {
+    display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .08em;
+    color: #fff; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px;
+  }
+  .pop-name { font-size: 17px; font-weight: 900; color: #243044; line-height: 1.35; }
+  .pop-desc { font-size: 13.5px; color: #4a5568; margin-top: 5px; }
+  .pop-link {
+    display: inline-block; margin-top: 9px; text-decoration: none;
+    background: #ff6b4a; color: #fff; font-weight: 900; font-size: 13.5px;
+    border-radius: 999px; padding: 7px 14px;
+  }
+  .pop-note { font-size: 11.5px; color: #8a93a5; margin-top: 7px; }
 
   nav.toc {
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px;
@@ -268,15 +320,19 @@
       <span class="m-go">3Dマップを開く →</span>
     </a>
 
-    <a class="map2d-cta" href="map2d.html">
-      <div class="m-eyebrow">NEW</div>
-      <div class="m-title">🗺️ ディープ川崎 2Dマップ</div>
-      <p class="m-desc">紹介スポットを地図のピンで探せます。気になるピンをタップすると、その場所の記事へひとっ飛び。</p>
-      <span class="m-go">2Dマップを開く →</span>
-    </a>
+    <div class="map2d-embed" id="map2d">
+      <div class="me-head">
+        <span class="me-title">🗺️ ディープ川崎 2Dマップ</span>
+        <span class="me-note">紹介スポットを地図のピンで探せます。気になるピンをタップすると、その場所の記事へひとっ飛び。</span>
+        <a class="me-open" href="map2d.html">2Dマップを大きく開く →</a>
+      </div>
+      <div class="me-legend" id="embed-legend"></div>
+      <div id="embed-map" aria-label="川崎市のディープスポット地図"></div>
+      <p class="me-foot">地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors ／ ピンの位置は公式情報・住所をもとに確認できたものだけを掲載しています。</p>
+    </div>
 
     <nav class="toc">
-      <a href="map2d.html">2Dマップ</a>
+      <a href="#map2d">2Dマップ</a>
       <a href="#data">データで見る川崎</a>
       <a href="#deep">ディープ川崎</a>
       <a href="#legends">都市伝説と怪談</a>
@@ -1251,6 +1307,71 @@
   }
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="spots.js"></script>
+<script>
+(function () {
+  if (typeof L === "undefined" || typeof SPOTS === "undefined") return;
+  // 区ごとのピンの色（map2d.html と共通）
+  var WARD_COLORS = {
+    "川崎区": "#ff5252",
+    "幸区":   "#ff9800",
+    "中原区": "#1f9d8f",
+    "高津区": "#42a5f5",
+    "宮前区": "#ab47bc",
+    "多摩区": "#66bb6a",
+    "麻生区": "#ec407a"
+  };
+
+  var map = L.map("embed-map", { scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  // ページスクロールと干渉しないよう、クリックしたときだけホイールズームを有効化
+  map.on("click", function () { map.scrollWheelZoom.enable(); });
+  map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+
+  // 凡例（区カラー）
+  var legend = document.getElementById("embed-legend");
+  Object.keys(WARD_COLORS).forEach(function (ward) {
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = '<span class="dot" style="background:' + WARD_COLORS[ward] + '"></span>' + ward;
+    legend.appendChild(chip);
+  });
+  var countChip = document.createElement("span");
+  countChip.className = "chip";
+  countChip.textContent = "ピン " + SPOTS.length + " 件";
+  legend.appendChild(countChip);
+
+  var bounds = [];
+  SPOTS.forEach(function (s) {
+    var color = WARD_COLORS[s.ward] || "#ff6b4a";
+    var icon = L.divIcon({
+      className: "",
+      html: '<div class="pin" style="background:' + color + '"></div>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 28],
+      popupAnchor: [0, -26]
+    });
+    var pop =
+      '<span class="pop-ward" style="background:' + color + '">' + s.ward + '</span>' +
+      '<div class="pop-name">' + s.name + '</div>' +
+      '<p class="pop-desc">' + s.desc + '</p>' +
+      '<a class="pop-link" href="' + s.anchor + '">紹介記事を読む →</a>' +
+      (s.note ? '<p class="pop-note">' + s.note + '</p>' : '');
+    L.marker([s.lat, s.lng], { icon: icon }).addTo(map).bindPopup(pop, { maxWidth: 280 });
+    bounds.push([s.lat, s.lng]);
+  });
+
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [26, 26] });
+  } else {
+    map.setView([35.52, 139.62], 11);
+  }
 })();
 </script>
 <script data-goatcounter="https://mameshiba.goatcounter.com/count"
