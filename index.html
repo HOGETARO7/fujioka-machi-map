@@ -168,6 +168,19 @@
   .ward-card h3 { font-size: 17px; font-weight: 800; color: var(--accent); }
   .ward-card p { color: var(--muted); font-size: 14.5px; margin-top: 4px; line-height: 1.75; }
 
+  /* ---------- data ---------- */
+  .data-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .data-card {
+    background: #fffdf6; color: #243044; border: 3px solid #ffd9a0;
+    border-radius: var(--radius); padding: 22px 22px 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+  .data-card h3 { font-size: 17.5px; font-weight: 900; color: #b23c17; margin-bottom: 10px; line-height: 1.5; }
+  .data-card svg { width: 100%; height: auto; display: block; }
+  .data-card svg text { font-family: inherit; }
+  .data-comment { font-size: 14.5px; line-height: 1.8; margin-top: 12px; color: #3c4658; }
+  .data-src { font-size: 12px; color: #96835f; margin-top: 8px; line-height: 1.7; }
+
   /* ---------- access ---------- */
   .access-list { display: grid; gap: 14px; }
   .access-item {
@@ -224,6 +237,7 @@
       <a href="map2d.html">2Dマップ</a>
       <a href="#deep">ディープ川崎</a>
       <a href="#legends">都市伝説と怪談</a>
+      <a href="#data">データで見る川崎</a>
       <a href="#access">アクセス</a>
     </nav>
   </header>
@@ -953,6 +967,108 @@
         <h3>多摩川河川敷の噂</h3>
         <p>ネット上の心霊スポット案内では、中原区の多摩川河川敷が「夜になると人影や足音、白い影の話が語られる場所」として紹介されることがあります。かつて日本初のサーキットが置かれ、ドラマのロケ地にもなる昼間の河川敷は市民の憩いの場ですが、夜は街灯もまばらで表情を変えます。もっとも、夜の河川敷は足元が見えにくく水辺も近いため、肝試し目的の夜間の立入は危険です。噂は噂として、昼の散策でどうぞ。</p>
       </article>
+    </div>
+  </section>
+
+  <section class="block" id="data">
+    <h2>データで見る川崎</h2>
+    <p class="sec-lead">数字で見ると、川崎の「今」がもっと面白くなる。人口と外国人住民の推移をグラフにしました。</p>
+    <div class="data-grid">
+      <div class="data-card">
+        <h3>📈 川崎市の人口の遷移と予測（万人）</h3>
+        <svg viewBox="0 0 640 360" role="img" aria-label="川崎市の人口の遷移と予測の折れ線グラフ">
+          <line x1="56" y1="280.5" x2="592" y2="280.5" stroke="#e8e0cd" stroke-width="1"/>
+          <line x1="56" y1="205.5" x2="592" y2="205.5" stroke="#e8e0cd" stroke-width="1"/>
+          <line x1="56" y1="130.5" x2="592" y2="130.5" stroke="#e8e0cd" stroke-width="1"/>
+          <line x1="56" y1="55.5" x2="592" y2="55.5" stroke="#e8e0cd" stroke-width="1"/>
+          <text x="48" y="284.5" font-size="11" fill="#8a7a5f" text-anchor="end">100</text>
+          <text x="48" y="209.5" font-size="11" fill="#8a7a5f" text-anchor="end">120</text>
+          <text x="48" y="134.5" font-size="11" fill="#8a7a5f" text-anchor="end">140</text>
+          <text x="48" y="59.5" font-size="11" fill="#8a7a5f" text-anchor="end">160</text>
+          <text x="56" y="12" font-size="11" fill="#8a7a5f">（万人）</text>
+          <line x1="56" y1="18" x2="56" y2="318" stroke="#c9bfa5" stroke-width="1.5"/>
+          <line x1="56" y1="318" x2="592" y2="318" stroke="#c9bfa5" stroke-width="1.5"/>
+          <text x="56" y="338" font-size="11" fill="#8a7a5f" text-anchor="middle">1980</text>
+          <text x="209.1" y="338" font-size="11" fill="#8a7a5f" text-anchor="middle">2000</text>
+          <text x="362.3" y="338" font-size="11" fill="#8a7a5f" text-anchor="middle">2020</text>
+          <text x="515.4" y="338" font-size="11" fill="#8a7a5f" text-anchor="middle">2040</text>
+          <text x="592" y="338" font-size="11" fill="#8a7a5f" text-anchor="middle">2050</text>
+          <line x1="66" y1="32" x2="96" y2="32" stroke="#f2600c" stroke-width="3.5"/>
+          <text x="102" y="36" font-size="12" fill="#243044">実績（国勢調査）</text>
+          <line x1="66" y1="52" x2="96" y2="52" stroke="#1e9de8" stroke-width="3.5" stroke-dasharray="7 5"/>
+          <text x="102" y="56" font-size="12" fill="#243044">推計（社人研）</text>
+          <polyline points="56.0,265.1 285.7,120.8 362.3,78.7 400.6,70.5" fill="none" stroke="#f2600c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="400.6,70.5 438.9,67.9 477.1,58.1 553.7,51.8 592.0,53.3" fill="none" stroke="#1e9de8" stroke-width="3.5" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="56.0" cy="265.1" r="4.5" fill="#f2600c"/>
+          <circle cx="285.7" cy="120.8" r="4.5" fill="#f2600c"/>
+          <circle cx="362.3" cy="78.7" r="4.5" fill="#f2600c"/>
+          <circle cx="400.6" cy="70.5" r="4.5" fill="#f2600c"/>
+          <circle cx="438.9" cy="67.9" r="4" fill="#1e9de8"/>
+          <circle cx="477.1" cy="58.1" r="4" fill="#1e9de8"/>
+          <circle cx="553.7" cy="51.8" r="4" fill="#1e9de8"/>
+          <circle cx="592.0" cy="53.3" r="4" fill="#1e9de8"/>
+          <text x="56" y="250" font-size="12.5" font-weight="700" fill="#b23c17" text-anchor="middle">104.1</text>
+          <text x="285.7" y="106" font-size="12.5" font-weight="700" fill="#b23c17" text-anchor="middle">142.6</text>
+          <text x="362.3" y="64" font-size="12.5" font-weight="700" fill="#b23c17" text-anchor="middle">153.8</text>
+          <text x="400.6" y="94" font-size="12.5" font-weight="700" fill="#b23c17" text-anchor="middle">156.0</text>
+          <text x="438.9" y="53" font-size="12" font-weight="700" fill="#1577ad" text-anchor="middle">156.7</text>
+          <text x="477.1" y="43" font-size="12" font-weight="700" fill="#1577ad" text-anchor="middle">159.3</text>
+          <text x="553.7" y="36" font-size="12" font-weight="700" fill="#1577ad" text-anchor="middle">161.0 ピーク</text>
+          <text x="592" y="74" font-size="12" font-weight="700" fill="#1577ad" text-anchor="middle">160.6</text>
+        </svg>
+        <p class="data-comment">全国では珍しく、まだ増え続ける見通しの都市です。出生・死亡の自然減を、転入超過の社会増が上回っています。</p>
+        <p class="data-src">出典：総務省「国勢調査」（1980〜2025年は実績）／国立社会保障・人口問題研究所「日本の地域別将来推計人口（令和5年推計）」（2030年以降は推計）</p>
+      </div>
+      <div class="data-card">
+        <h3>🌏 外国人住民の数と比率の遷移</h3>
+        <svg viewBox="0 0 640 360" role="img" aria-label="川崎市の外国人住民の数と比率の遷移の折れ線グラフ">
+          <line x1="56" y1="232.3" x2="592" y2="232.3" stroke="#e8e0cd" stroke-width="1"/>
+          <line x1="56" y1="146.6" x2="592" y2="146.6" stroke="#e8e0cd" stroke-width="1"/>
+          <line x1="56" y1="60.9" x2="592" y2="60.9" stroke="#e8e0cd" stroke-width="1"/>
+          <text x="48" y="322" font-size="11" fill="#8a7a5f" text-anchor="end">0</text>
+          <text x="48" y="236.3" font-size="11" fill="#8a7a5f" text-anchor="end">20,000</text>
+          <text x="48" y="150.6" font-size="11" fill="#8a7a5f" text-anchor="end">40,000</text>
+          <text x="48" y="64.9" font-size="11" fill="#8a7a5f" text-anchor="end">60,000</text>
+          <text x="56" y="12" font-size="11" fill="#8a7a5f">（人）</text>
+          <text x="600" y="322" font-size="11" fill="#5f7a6a" text-anchor="start">0%</text>
+          <text x="600" y="255.3" font-size="11" fill="#5f7a6a" text-anchor="start">1%</text>
+          <text x="600" y="188.7" font-size="11" fill="#5f7a6a" text-anchor="start">2%</text>
+          <text x="600" y="122" font-size="11" fill="#5f7a6a" text-anchor="start">3%</text>
+          <text x="600" y="55.3" font-size="11" fill="#5f7a6a" text-anchor="start">4%</text>
+          <line x1="56" y1="18" x2="56" y2="318" stroke="#c9bfa5" stroke-width="1.5"/>
+          <line x1="592" y1="18" x2="592" y2="318" stroke="#bcd6c6" stroke-width="1.5"/>
+          <line x1="56" y1="318" x2="592" y2="318" stroke="#c9bfa5" stroke-width="1.5"/>
+          <text x="56" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2015</text>
+          <text x="109.6" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2016</text>
+          <text x="163.2" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2017</text>
+          <text x="216.8" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2018</text>
+          <text x="270.4" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2019</text>
+          <text x="324" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2020</text>
+          <text x="377.6" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2021</text>
+          <text x="431.2" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2022</text>
+          <text x="484.8" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2023</text>
+          <text x="538.4" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2024</text>
+          <text x="592" y="338" font-size="10.5" fill="#8a7a5f" text-anchor="middle">2025</text>
+          <line x1="66" y1="32" x2="96" y2="32" stroke="#f2600c" stroke-width="3.5"/>
+          <text x="102" y="36" font-size="12" fill="#243044">外国人住民数（左軸）</text>
+          <line x1="66" y1="52" x2="96" y2="52" stroke="#2fbf71" stroke-width="3.5"/>
+          <text x="102" y="56" font-size="12" fill="#243044">全人口に占める比率（右軸）</text>
+          <polyline points="56.0,183.7 109.6,174.1 163.2,161.9 216.8,148.3 270.4,135.3 324.0,119.1 377.6,124.4 431.2,130.5 484.8,113.2 538.4,94.1 592.0,72.2" fill="none" stroke="#f2600c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="56.0,176.0 109.6,167.3 163.2,156.0 216.8,143.3 270.4,131.3 324.0,114.0 377.6,122.7 431.2,128.7 484.8,111.3 538.4,93.3 592.0,72.0" fill="none" stroke="#2fbf71" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="56.0" cy="183.7" r="4" fill="#f2600c"/>
+          <circle cx="324.0" cy="119.1" r="4" fill="#f2600c"/>
+          <circle cx="592.0" cy="72.2" r="4.5" fill="#f2600c"/>
+          <circle cx="56.0" cy="176.0" r="3.5" fill="#2fbf71"/>
+          <circle cx="592.0" cy="72.0" r="4" fill="#2fbf71"/>
+          <text x="62" y="208" font-size="12" font-weight="700" fill="#b23c17">31,330人</text>
+          <text x="62" y="160" font-size="12" font-weight="700" fill="#1d8a4e">2.13%</text>
+          <text x="324" y="103" font-size="12" font-weight="700" fill="#b23c17" text-anchor="middle">46,408人</text>
+          <text x="586" y="56" font-size="12.5" font-weight="700" fill="#b23c17" text-anchor="end">57,355人</text>
+          <text x="586" y="94" font-size="12.5" font-weight="700" fill="#1d8a4e" text-anchor="end">3.69%</text>
+        </svg>
+        <p class="data-comment">10年でほぼ倍増し、2026年3月末には63,167人・約4.0%に達しました。国籍は148にのぼり、中国・ベトナム・韓国朝鮮・フィリピンの順に多く、川崎区では区民の約8.6%が外国籍です。</p>
+        <p class="data-src">出典：川崎市「国籍・地域別外国人住民人口統計」（各年3月末現在）／川崎市国際交流協会資料（2026年3月末の最新値）</p>
+      </div>
     </div>
   </section>
 
