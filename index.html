@@ -158,9 +158,21 @@
   .spot-acc[open ] .spot-head::after { content: "−"; }
   .spot-head:hover { background: rgba(255, 255, 255, 0.05); }
   .spot-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .spot-head img {
-    display: block; width: 100%; height: 110px; object-fit: cover;
-    border-radius: 12px; margin-top: 12px;
+  .spot-head:has(.thumb) { padding-right: 112px; min-height: 152px; }
+  .spot-head .thumb {
+    position: absolute; right: 16px; top: 56px;
+    width: 84px; height: 84px; object-fit: cover;
+    border-radius: 12px; border: 1px solid var(--card-border);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+  .spot-head .teaser {
+    margin-top: 7px; font-size: 13.5px; font-weight: 700; line-height: 1.6;
+    color: var(--accent2);
+  }
+  .spot-body .body-img {
+    display: block; width: 100%; height: 220px; object-fit: cover;
+    border-radius: 14px; margin: 2px 0 14px;
+    border: 1px solid var(--card-border);
   }
   .spot-body { padding: 0 22px 22px; }
   .spot-body p:first-child { margin-top: 0; }
@@ -733,8 +745,11 @@
           <summary class="spot-head">
             <span class="ward">麻生区</span>
             <h3>常安寺 ― かっぱ伝説の残る柿生の古刹</h3>
+            <p class="teaser">手水で合掌する河童の石像。御朱印にも河童がいる柿生の古刹。</p>
+            <img class="thumb" src="assets/img/kappa-joanji.webp" alt="手水鉢で合掌する河童の石像のイラスト">
           </summary>
           <div class="spot-body">
+            <img class="body-img" src="assets/img/kappa-joanji.webp" alt="常安寺の手水で合掌する河童の石像（イラスト）">
             <p>麻生区上麻生7丁目、柿生駅から歩ける住宅地の中にある日蓮宗の常安寺は、市や区の歴史散策の案内で「かっぱ伝説の残る寺」として紹介される古刹です。創建は永正12年（1515年）と伝わり、当時の領主・小島高治が屋敷の裏鬼門の守護として開いたとされます。寺号は高治の法名「常安」に、山号はその室の法名「妙香」に由来するといいます。境内の手水には合掌する河童の石像が置かれ、御朱印にも河童の姿が添えられるなど、水辺の生きものへの言い伝えが今も寺の顔になっています。あくまで地域に伝わる言い伝え・伝承として語り継がれてきたもので、麻生不動院のだるま市や浄慶寺とあわせて歩くと、柿生・麻生の里の信仰の層が見えてきます。境内は寺の敷地です。参拝の作法を守り、静かに訪ねてください。（出典：川崎市麻生区「麻生の歴史散策」／常安寺資料）</p>
           </div>
         </details>
@@ -1892,8 +1907,11 @@
           <summary class="spot-head">
             <span class="ward">幸区</span>
             <h3>夢見ヶ崎 ― 武将の見た夢</h3>
+            <p class="teaser">太田道灌が見た"白い鷲の夢"が地名になった丘。古墳の骨の主は今も謎。</p>
+            <img class="thumb" src="assets/img/yumemigasaki.webp" alt="兜をさらって飛ぶ白い鷲を見上げる武将のイラスト">
           </summary>
           <div class="spot-body">
+            <img class="body-img" src="assets/img/yumemigasaki.webp" alt="夢見ヶ崎で白い鷲の夢を見る武将（イラスト）">
             <p>「夢見ヶ崎」という地名そのものが、ひとつの伝説から生まれたと伝えられています。江戸城を築いた武将・太田道灌がこの加瀬山に築城を計画し野営した夜、白い鷲が自分の兜を掴んで飛び去る夢を見た。不吉に思った道灌は築城をあきらめた――という言い伝えで、『新編武蔵風土記稿』にも地域の言い伝えとして記されています。丘には4世紀から7世紀にかけての古墳群が残り、市内唯一の前方後円墳・白山古墳からは火葬骨を納めた「秋草文壺」が出土しましたが、誰の骨だったのかは今も謎とされています。そんな土地柄からか、心霊スポットを紹介する一部のサイトでは動物公園に白っぽい服の女性の姿を見たという話も掲載されていますが、もちろん裏付けのある話ではありません。</p>
           </div>
         </details>
@@ -1903,8 +1921,11 @@
           <summary class="spot-head">
             <span class="ward">川崎区</span>
             <h3>八丁畷の無縁塚</h3>
+            <p class="teaser">駅の敷地内にある小さな供養塔。名もなき人々を弔い続けて90年。</p>
+            <img class="thumb" src="assets/img/muenzuka.webp" alt="駅のホーム脇に立つ供養塔と線香のイラスト">
           </summary>
           <div class="spot-body">
+            <img class="body-img" src="assets/img/muenzuka.webp" alt="八丁畷駅の脇に立つ無縁塚の供養塔（イラスト）">
             <p>京急八丁畷駅の敷地内に、小さな供養塔があります。この周辺では江戸時代以降、震災や大火、洪水、飢饉などで亡くなった身元不明の人々の骨がたびたび見つかってきたと、市の名所旧跡資料に記されています。1934年、地元と川崎市によって供養塔が建立され、今も町内会の人たちが毎年5月に供養を続けています。心霊スポットとして名前が挙がることもある場所ですが、ここは怪談の舞台である前に、名もなき人々を弔い続けてきた場所。通りかかることがあれば、静かに手を合わせる気持ちでどうぞ。</p>
           </div>
         </details>
@@ -1914,8 +1935,11 @@
           <summary class="spot-head">
             <span class="ward">中原区</span>
             <h3>多摩川河川敷の噂</h3>
+            <p class="teaser">昼は憩いの河川敷。夜になると人影と足音の噂が立つ場所に変わる。</p>
+            <img class="thumb" src="assets/img/tamagawa-rumor.webp" alt="月夜の多摩川河川敷と遠くの淡い人影のイラスト">
           </summary>
           <div class="spot-body">
+            <img class="body-img" src="assets/img/tamagawa-rumor.webp" alt="月夜の多摩川河川敷（イラスト）">
             <p>ネット上の心霊スポット案内では、中原区の多摩川河川敷が「夜になると人影や足音、白い影の話が語られる場所」として紹介されることがあります。かつて日本初のサーキットが置かれ、ドラマのロケ地にもなる昼間の河川敷は市民の憩いの場ですが、夜は街灯もまばらで表情を変えます。もっとも、夜の河川敷は足元が見えにくく水辺も近いため、肝試し目的の夜間の立入は危険です。噂は噂として、昼の散策でどうぞ。</p>
           </div>
         </details>
