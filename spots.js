@@ -78,4 +78,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 132, "ward": "Across the city", "title": "Design Manholes — A Tiny Kawasaki Guide Under Your Feet"},
   {"no": 135, "ward": "Saiwai Ward", "title": "Yumemigasaki — The Warlord's Dream"},
   {"no": 137, "ward": "Nakahara Ward", "title": "Rumours of the Tama Riverbank"},
+  {"no": 139, "ward": "Tama Ward", "title": "Irazu no Mori — Ikuta's Forbidden Forest and the Unseen Fudo"},
 ];
