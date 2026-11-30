@@ -66,6 +66,20 @@
   .map-cta .m-desc { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
   .map-cta .m-go { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 
+  .sister-cta {
+    display: block; text-decoration: none; color: var(--text);
+    margin: 30px auto 0; max-width: 680px; text-align: left;
+    background: linear-gradient(120deg, rgba(64, 190, 160, 0.20), rgba(64, 160, 220, 0.22) 55%, rgba(242, 196, 90, 0.20));
+    border: 1px solid rgba(64, 190, 160, 0.40);
+    border-radius: var(--radius); padding: 24px 26px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .sister-cta:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38); }
+  .sister-cta .m-eyebrow { font-size: 12.5px; letter-spacing: .22em; color: var(--accent); font-weight: 700; }
+  .sister-cta .m-title { font-size: clamp(21px, 5vw, 26px); font-weight: 800; margin-top: 4px; }
+  .sister-cta .m-desc { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+  .sister-cta .m-go { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+
   .map2d-cta {
     display: block; text-decoration: none; color: #243044;
     margin: 16px auto 0; max-width: 680px; text-align: left;
@@ -330,6 +344,13 @@
       <div id="embed-map" aria-label="川崎市のディープスポット地図"></div>
       <p class="me-foot">地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors ／ ピンの位置は公式情報・住所をもとに確認できたものだけを掲載しています。</p>
     </div>
+
+    <a class="sister-cta" href="https://hogetaro7.github.io/fujisawa/">
+      <div class="m-eyebrow">SISTER PAGE</div>
+      <div class="m-title">Deep Fujisawa Guide</div>
+      <p class="m-desc">Our sister page: the Tokaido post town of Fujisawa-juku, Yugyoji Temple, the Yoshitsune legends of Shirahata, and a Sengoku earthen castle — Fujisawa one step behind the tourist signs.</p>
+      <span class="m-go">Open the Fujisawa guide →</span>
+    </a>
 
     <nav class="toc">
       <a href="#map2d">2Dマップ</a>
