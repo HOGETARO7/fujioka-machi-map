@@ -30,8 +30,8 @@ var SPOTS = [
   {"name": "Kawasaki Racecourse", "ward": "Kawasaki Ward", "lat": 35.5325, "lng": 139.7108, "desc": "Fujimi racecourse with the Chimney Man story in its past.", "anchor": "#spot-94"},
   {"name": "Asao Fudoin Daruma Market", "ward": "Asao Ward", "lat": 35.58066, "lng": 139.50646, "desc": "Known as Kanto's closing daruma market of the season.", "anchor": "#spot-96"},
   {"name": "Kawasaki Stadium", "ward": "Kawasaki Ward", "lat": 35.52719, "lng": 139.70745, "desc": "Fujimi ground of the legendary 10.19 doubleheader.", "anchor": "#spot-108", "note": "Pin is Fujimi Park (the stadium site is inside the park)"},
-  {"name": "瀋秀園（大師公園）", "ward": "川崎区", "lat": 35.53172, "lng": 139.73141, "desc": "中国庭園・瀋秀園のある大師公園。", "anchor": "#spot-112"},
-  {"name": "カワスイ 川崎水族館", "ward": "川崎区", "lat": 35.52929, "lng": 139.69684, "desc": "川崎駅前の水族館。", "anchor": "#spot-113"},
+  {"name": "Shinshuen Garden (Daishi Park)", "ward": "Kawasaki Ward", "lat": 35.53172, "lng": 139.73141, "desc": "A Chinese garden gifted by Shenyang, inside Daishi Park.", "anchor": "#spot-112"},
+  {"name": "Kawasui Kawasaki Aquarium", "ward": "Kawasaki Ward", "lat": 35.52929, "lng": 139.69684, "desc": "An urban aquarium by Kawasaki Station, from the Tama River to the Amazon.", "anchor": "#spot-113"},
   {"name": "Kawasaki Science Museum", "ward": "Tama Ward", "lat": 35.60852, "lng": 139.56141, "desc": "Ikuta Ryokuchi science museum with a one-of-a-kind planetarium.", "anchor": "#spot-115"},
   {"name": "Miyuki Park and Komukai Plum Grove", "ward": "Saiwai Ward", "lat": 35.5528, "lng": 139.694, "desc": "The plum grove that gave Saiwai Ward its name.", "anchor": "#spot-116"},
   {"name": "Kodomo Yume Park", "ward": "Takatsu Ward", "lat": 35.60351, "lng": 139.60035, "desc": "Adventure playground born from Japan's first children's rights ordinance.", "anchor": "#spot-117", "note": "ピンは下作延五丁目（夢パークの所在地）"},
@@ -46,7 +46,7 @@ var SPOTS = [
   {"name": "Kawasaki Art Center", "ward": "Asao Ward", "lat": 35.60612, "lng": 139.50559, "desc": "Shinyurigaoka\u2019s small theatre and cinema, Arterio.", "anchor": "#spot-131", "note": "Pin at Manpukuji 6-chome"},
   {"name": "Kawasaki Noh Theatre", "ward": "Kawasaki Ward", "lat": 35.52755, "lng": 139.69475, "desc": "A 148-seat Noh stage tucked among station-front towers.", "anchor": "#spot-133"},
   {"name": "Kawasaki Ukiyo-e Gallery", "ward": "Kawasaki Ward", "lat": 35.53193, "lng": 139.69855, "desc": "A 4,000-print collection inherited from Sunago-no-Sato.", "anchor": "#spot-134"},
-  {"name": "八丁畷の無縁塚", "ward": "川崎区", "lat": 35.52296, "lng": 139.69137, "desc": "旧東海道・八丁畷に残る無縁塚（言い伝え）。", "anchor": "#spot-136", "note": "ピンは八丁畷（旧東海道）の位置"},
+  {"name": "Muenzuka Memorial at Hatchonawate", "ward": "Kawasaki Ward", "lat": 35.52296, "lng": 139.69137, "desc": "A memorial tower for the nameless at Hatchonawate on the old Tokaido (local lore).", "anchor": "#spot-136", "note": "Pin is at Hatchonawate (old Tokaido)"},
 ];
 
 // 座標未確認の記事（所在が確認できたら SPOTS へ移す）
@@ -67,14 +67,14 @@ var SPOTS_UNCONFIRMED = [
   {"no": 90, "ward": "Kawasaki Ward", "title": "Tokaido Kawasaki-shuku and Its Two Saviours"},
   {"no": 92, "ward": "Kawasaki & Tama Wards", "title": "Tamagawa Pears and the Story of Chojuro"},
   {"no": 110, "ward": "Kawasaki Ward", "title": "Rokugo Ferry and Rokugo Bridge — The Tokaido Gateway"},
-  {"no": 111, "ward": "川崎区", "title": "老舗銭湯めぐり"},
-  {"no": 114, "ward": "幸区", "title": "夢見ヶ崎動物公園 ― 柵のない無料の動物園と加瀬山"},
+  {"no": 111, "ward": "Kawasaki Ward", "title": "Old Sento Bathhouses"},
+  {"no": 114, "ward": "Saiwai Ward", "title": "Yumemigasaki Zoo — A Free Zoo with No Outer Fence on Mt. Kase"},
   {"no": 119, "ward": "高津区", "title": "千年温泉 ― 武蔵新城の住宅街に湧く、真っ黒な湯"},
   {"no": 121, "ward": "中原区", "title": "丸子温泉 ― 74年に幕を閉じた新丸子の黒湯（閉店）"},
   {"no": 122, "ward": "宮前区", "title": "飛森谷戸（とんもりやと） ― 住民の手でホタルが戻った生田緑地の谷戸"},
   {"no": 124, "ward": "川崎区", "title": "池上町とヒップホップ"},
   {"no": 126, "ward": "市内各所", "title": "ロケ地・かわさき"},
   {"no": 132, "ward": "市内各所", "title": "デザインマンホール ― 足もとに広がる、もう一つの川崎案内"},
-  {"no": 135, "ward": "幸区", "title": "夢見ヶ崎 ― 武将の見た夢"},
-  {"no": 137, "ward": "中原区", "title": "多摩川河川敷の噂"},
+  {"no": 135, "ward": "Saiwai Ward", "title": "Yumemigasaki — The Warlord's Dream"},
+  {"no": 137, "ward": "Nakahara Ward", "title": "Rumours of the Tama Riverbank"},
 ];
