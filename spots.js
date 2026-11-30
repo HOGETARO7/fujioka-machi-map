@@ -81,4 +81,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 137, "ward": "Nakahara Ward", "title": "Rumours of the Tama Riverbank"},
   {"no": 139, "ward": "Tama Ward", "title": "Irazu no Mori — Ikuta's Forbidden Forest and the Unseen Fudo"},
   {"no": 141, "ward": "Saiwai Ward", "title": "Choshizuka — The Ronin's Buried Sake Flask at Hirama"},
+  {"no": 142, "ward": "Nakahara Ward", "title": "The White Serpent of Ida Nagase — The Ginkgo Guardian"},
 ];
