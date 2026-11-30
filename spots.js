@@ -49,6 +49,7 @@ var SPOTS = [
   {"name": "Muenzuka Memorial at Hatchonawate", "ward": "Kawasaki Ward", "lat": 35.52296, "lng": 139.69137, "desc": "A memorial tower for the nameless at Hatchonawate on the old Tokaido (local lore).", "anchor": "#spot-136", "note": "Pin is at Hatchonawate (old Tokaido)"},
   {"name": "Mizonokuchi — The Holy Land of Breaking", "ward": "Takatsu Ward", "lat": 35.59949, "lng": 139.61131, "desc": "Breakers have practiced in the station concourse since 1998 — a holy land of breaking.", "anchor": "#spot-138", "note": "Pin at Musashi-Mizonokuchi Station (same station point as the Mizonokuchi Yokocho pin)"},
   {"name": "Kawasaki Halloween", "ward": "Kawasaki Ward", "lat": 35.52785, "lng": 139.69788, "desc": "From 150 paraders in 1997 to one of Japan's largest Halloween parades (1997–2021).", "anchor": "#spot-140", "note": "Pin at Cinecitta Street, the parade's home area by Kawasaki Station (same point as the Cinecitta Street pin)"},
+  {"name": "The Floorriorz", "ward": "Takatsu Ward", "lat": 35.59949, "lng": 139.61131, "desc": "Kawasaki breaking crew that won Battle of the Year three years in a row (2015-2017).", "anchor": "#spot-143", "note": "Pin at Musashi-Mizonokuchi Station, the crew\u2019s practice home (same station point as the Mizonokuchi pins)"},
 ];
 
 // 座標未確認の記事（所在が確認できたら SPOTS へ移す）
