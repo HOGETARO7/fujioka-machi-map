@@ -80,4 +80,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 135, "ward": "Saiwai Ward", "title": "Yumemigasaki — The Warlord's Dream"},
   {"no": 137, "ward": "Nakahara Ward", "title": "Rumours of the Tama Riverbank"},
   {"no": 139, "ward": "Tama Ward", "title": "Irazu no Mori — Ikuta's Forbidden Forest and the Unseen Fudo"},
+  {"no": 141, "ward": "Saiwai Ward", "title": "Choshizuka — The Ronin's Buried Sake Flask at Hirama"},
 ];
