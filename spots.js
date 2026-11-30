@@ -2,9 +2,9 @@
 // 座標は公式情報・住所・OpenStreetMapで所在を確認できたものだけを登録する。推測の座標は入れない。
 // 記事を追加したら、所在を確認のうえここへ1件足す（anchor は index.html の記事 id="spot-記事番号"）。
 var SPOTS = [
-  {"name": "ニュータンタンメン（京町）", "ward": "川崎区", "lat": 35.51293, "lng": 139.69546, "desc": "1964年に京町で生まれた川崎のソウルフード。旨辛スープの発祥の地。", "anchor": "#spot-2", "note": "ピンは発祥の地・京町の位置"},
-  {"name": "川崎市中央卸売市場 北部市場", "ward": "宮前区", "lat": 35.59094, "lng": 139.55001, "desc": "市の台所・北部市場。一般も入れる食堂街の「市場めし」と土曜の朝市。", "anchor": "#spot-3"},
-  {"name": "南部市場", "ward": "幸区", "lat": 35.53556, "lng": 139.68631, "desc": "1944年開設、北部市場より古い「もう一つの市の台所」。尻手駅近く。", "anchor": "#spot-4", "note": "ピンは市場のある南幸町三丁目の位置"},
+  {"name": "New Tantanmen (Kyomachi)", "ward": "Kawasaki Ward", "lat": 35.51293, "lng": 139.69546, "desc": "Kawasaki soul food born in Kyomachi in 1964, home of the fiery soup.", "anchor": "#spot-2", "note": "Pin at Kyomachi, its birthplace"},
+  {"name": "Hokubu Wholesale Market", "ward": "Miyamae Ward", "lat": 35.59094, "lng": 139.55001, "desc": "The city kitchen: market meals open to all and a Saturday morning market.", "anchor": "#spot-3"},
+  {"name": "Nanbu Market", "ward": "Saiwai Ward", "lat": 35.53556, "lng": 139.68631, "desc": "Founded in 1944, the city\u2019s other kitchen, older than Hokubu. Near Shitte Station.", "anchor": "#spot-4", "note": "Pin at Minami-Saiwaicho 3-chome"},
   {"name": "溝の口・西口商店街の飲み屋横丁", "ward": "高津区", "lat": 35.59949, "lng": 139.61131, "desc": "戦後の闇市から続く、溝ノ口駅西口の飲み屋横丁。", "anchor": "#spot-9", "note": "ピンは溝ノ口駅"},
   {"name": "モトスミ・ブレーメン通り商店街", "ward": "中原区", "lat": 35.5638, "lng": 139.65376, "desc": "元住吉駅前の、ドイツ風の街並みが続く商店街。", "anchor": "#spot-11", "note": "ピンは元住吉駅"},
   {"name": "橘樹官衙遺跡群と影向寺", "ward": "高津区", "lat": 35.57652, "lng": 139.62388, "desc": "1300年前の役所跡・橘樹官衙遺跡群と、その地に建つ影向寺。", "anchor": "#spot-12"},
@@ -43,9 +43,9 @@ var SPOTS = [
   {"name": "Noborito Station", "ward": "Tama Ward", "lat": 35.62111, "lng": 139.56955, "desc": "The station dyed in Doraemon.", "anchor": "#spot-128"},
   {"name": "Taro Okamoto Museum", "ward": "Tama Ward", "lat": 35.60791, "lng": 139.55748, "desc": "Kawasaki-born Taro Okamoto and his 30m Mother Tower.", "anchor": "#spot-129"},
   {"name": "Muza Kawasaki Symphony Hall", "ward": "Saiwai Ward", "lat": 35.53075, "lng": 139.69472, "desc": "The music-city hall at Kawasaki Station west exit.", "anchor": "#spot-130"},
-  {"name": "川崎市アートセンター", "ward": "麻生区", "lat": 35.60612, "lng": 139.50559, "desc": "新百合ヶ丘の小さな劇場と映画館「アルテリオ」。", "anchor": "#spot-131", "note": "ピンは万福寺六丁目（所在地）"},
-  {"name": "川崎能楽堂", "ward": "川崎区", "lat": 35.52755, "lng": 139.69475, "desc": "駅前のビルの谷間に佇む148席の能舞台。", "anchor": "#spot-133"},
-  {"name": "川崎浮世絵ギャラリー", "ward": "川崎区", "lat": 35.53193, "lng": 139.69855, "desc": "砂子の里から駅前へ受け継がれた4,000点のコレクション。", "anchor": "#spot-134"},
+  {"name": "Kawasaki Art Center", "ward": "Asao Ward", "lat": 35.60612, "lng": 139.50559, "desc": "Shinyurigaoka\u2019s small theatre and cinema, Arterio.", "anchor": "#spot-131", "note": "Pin at Manpukuji 6-chome"},
+  {"name": "Kawasaki Noh Theatre", "ward": "Kawasaki Ward", "lat": 35.52755, "lng": 139.69475, "desc": "A 148-seat Noh stage tucked among station-front towers.", "anchor": "#spot-133"},
+  {"name": "Kawasaki Ukiyo-e Gallery", "ward": "Kawasaki Ward", "lat": 35.53193, "lng": 139.69855, "desc": "A 4,000-print collection inherited from Sunago-no-Sato.", "anchor": "#spot-134"},
   {"name": "八丁畷の無縁塚", "ward": "川崎区", "lat": 35.52296, "lng": 139.69137, "desc": "旧東海道・八丁畷に残る無縁塚（言い伝え）。", "anchor": "#spot-136", "note": "ピンは八丁畷（旧東海道）の位置"},
 ];
 
