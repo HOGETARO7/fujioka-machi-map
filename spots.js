@@ -84,4 +84,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 141, "ward": "Saiwai Ward", "title": "Choshizuka — The Ronin's Buried Sake Flask at Hirama"},
   {"no": 142, "ward": "Nakahara Ward", "title": "The White Serpent of Ida Nagase — The Ginkgo Guardian"},
   {"no": 144, "ward": "Nakahara Ward", "title": "Pinsuke the Fox — The Trickster Enshrined at Shimokodanaka"},
+  {"no": 145, "ward": "Miyamae Ward", "title": "The Two-Tailed Fox of Maginu — Paid in Leaves"},
 ];
