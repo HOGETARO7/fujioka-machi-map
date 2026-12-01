@@ -95,4 +95,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 153, "ward": "Miyamae Ward", "title": "The Shadow-Swallowing Serpent of Kagetori — Arima's Orochi Pond"},
   {"no": 154, "ward": "Kawasaki Ward", "title": "The Ishiganto at Kawasaki Station — Okinawa's Guardian Stone by the East Exit"},
   {"no": 155, "ward": "Tama Ward", "title": "Kawanoba — The Riverbank Plaza Where Skaters Claimed the Tama"},
+  {"no": 156, "ward": "Kawasaki Ward", "title": "Daishigawara Park Skatepark — The City's First Home for Wheels"},
 ];
