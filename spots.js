@@ -87,4 +87,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 145, "ward": "Miyamae Ward", "title": "The Two-Tailed Fox of Maginu — Paid in Leaves"},
   {"no": 146, "ward": "Miyamae Ward", "title": "Gonroku Yato — The Valley Where Corn Was Never Planted Again"},
   {"no": 147, "ward": "Saiwai Ward", "title": "The Dragon-Lantern Kannon of Ogura Pond — A Visit to the Dragon Palace"},
+  {"no": 148, "ward": "Miyamae Ward", "title": "The Breast Ginkgo of Yogoji — The Tree Mothers Prayed To"},
 ];
