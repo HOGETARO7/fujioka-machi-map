@@ -89,4 +89,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 147, "ward": "Saiwai Ward", "title": "The Dragon-Lantern Kannon of Ogura Pond — A Visit to the Dragon Palace"},
   {"no": 148, "ward": "Miyamae Ward", "title": "The Breast Ginkgo of Yogoji — The Tree Mothers Prayed To"},
   {"no": 149, "ward": "Nakahara Ward", "title": "The Haunted Temple of Goji — The Monks Who Were Not Human"},
+  {"no": 150, "ward": "Asao Ward", "title": "Heiroku the Kappa — Asao's River Trickster with a Name"},
 ];
