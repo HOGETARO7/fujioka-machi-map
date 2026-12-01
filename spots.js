@@ -92,4 +92,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 150, "ward": "Asao Ward", "title": "Heiroku the Kappa — Asao's River Trickster with a Name"},
   {"no": 151, "ward": "Kawasaki Ward", "title": "The Turtle That Saved Gento's Temple — A Kawasaki-shuku Flood Tale"},
   {"no": 152, "ward": "Takatsu Ward", "title": "The White Cloth from the Border Pine — A Takatsu Flood Rescue"},
+  {"no": 153, "ward": "Miyamae Ward", "title": "The Shadow-Swallowing Serpent of Kagetori — Arima's Orochi Pond"},
 ];
