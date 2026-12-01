@@ -90,4 +90,5 @@ var SPOTS_UNCONFIRMED = [
   {"no": 148, "ward": "Miyamae Ward", "title": "The Breast Ginkgo of Yogoji — The Tree Mothers Prayed To"},
   {"no": 149, "ward": "Nakahara Ward", "title": "The Haunted Temple of Goji — The Monks Who Were Not Human"},
   {"no": 150, "ward": "Asao Ward", "title": "Heiroku the Kappa — Asao's River Trickster with a Name"},
+  {"no": 151, "ward": "Kawasaki Ward", "title": "The Turtle That Saved Gento's Temple — A Kawasaki-shuku Flood Tale"},
 ];
